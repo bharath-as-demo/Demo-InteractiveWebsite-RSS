@@ -1,0 +1,1735 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RSS Friends: understand, discover, connect</title>
+<meta name="description" content="Interactive website blueprint for RSS Friends: a global platform for understanding RSS, its philosophy, its contributions and its role in contemporary society.">
+<meta name="color-scheme" content="light dark">
+<style>
+/* RSS Friends – Interactive Blueprint · Design system
+   Tokens → base → layout → components → pages → responsive.  No external fonts or CDNs. */
+:root{
+  --ink:#10213a; --ink-2:#34445e; --muted:#5d6a7e;
+  --paper:#f4f5f2; --paper-2:#eaece7; --card:#ffffff; --line:#d9dcd4;
+  --brand:#10213a; --teal:#1f5f5b; --teal-soft:#dcebe8; --brass:#9a7324; --brass-soft:#f1e8d2;
+  --plum:#5b4a7a; --danger:#9c3a3a; --ok:#2b7a4b; --focus:#1d6fd6;
+  --hero-a:#0d1b30; --hero-b:#183c4a; --on-hero:#f2f4f1;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Noto Serif Devanagari",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans Devanagari",sans-serif;
+  --r-sm:6px; --r-md:10px; --r-lg:18px; --maxw:1200px;
+  --sh-1:0 1px 2px rgba(16,33,58,.06); --sh-2:0 10px 30px rgba(16,33,58,.10);
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+:root[data-theme="dark"]{
+  --ink:#e9ece6; --ink-2:#c3cad6; --muted:#97a3b6; --paper:#0c1423; --paper-2:#111b2e; --card:#15213a; --line:#27354f;
+  --brand:#e9ece6; --teal:#6fc0b8; --teal-soft:#16343a; --brass:#d3a95a; --brass-soft:#2c2616; --plum:#a794cc;
+  --sh-1:0 1px 2px rgba(0,0,0,.4); --sh-2:0 10px 30px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font:16.5px/1.65 var(--sans);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,h4{font-family:var(--serif);line-height:1.18;margin:0 0 .5em;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+h1{font-size:clamp(2.2rem,4.6vw,3.7rem)} h2{font-size:clamp(1.6rem,2.8vw,2.3rem)} h3{font-size:1.25rem} h4{font-size:1.05rem}
+p{margin:0 0 1em;max-width:70ch} a{color:var(--teal);text-underline-offset:3px} a:hover{color:var(--brass)}
+img,svg{max-width:100%} ul{padding-left:1.2em} li{margin:.25em 0}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--brand);color:var(--paper);padding:.6em 1em;z-index:999;border-radius:var(--r-sm)}
+.skip:focus{left:8px}
+.wrap{width:min(100% - 2.5rem,var(--maxw));margin-inline:auto}
+.narrow{max-width:820px}
+.muted{color:var(--muted)} .small{font-size:.9rem} .center{text-align:center}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Blueprint banner */
+.banner{background:var(--brand);color:var(--paper);font-size:.86rem}
+:root[data-theme="dark"] .banner{background:#07101e;color:var(--ink)}
+.banner .wrap{display:flex;gap:1rem;align-items:center;justify-content:space-between;padding:.45rem 0;flex-wrap:wrap}
+.banner a{color:inherit;text-decoration:underline}
+.banner label{display:inline-flex;gap:.45rem;align-items:center;cursor:pointer}
+
+/* Header */
+header.site{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:1rem;min-height:72px}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:var(--ink)}
+.brand svg{width:40px;height:40px;flex:none}
+.brand b{font-family:var(--serif);font-size:1.3rem;letter-spacing:-.01em;display:block;line-height:1.1}
+.brand small{display:block;color:var(--muted);font-size:.74rem;letter-spacing:.02em}
+nav.primary{margin-left:auto}
+nav.primary>ul{display:flex;list-style:none;margin:0;padding:0;gap:.1rem}
+nav.primary>ul>li{position:relative;margin:0}
+.nav-link{display:flex;align-items:center;gap:.3rem;padding:.55rem .75rem;border:0;background:none;font:500 .95rem var(--sans);color:var(--ink);cursor:pointer;border-radius:var(--r-sm);text-decoration:none;white-space:nowrap}
+.nav-link:hover,.nav-link[aria-current="page"],li.open>.nav-link{background:var(--paper-2);color:var(--ink)}
+.nav-link[aria-current="page"]{box-shadow:inset 0 -2px 0 var(--brass)}
+.dd{position:absolute;left:0;top:100%;min-width:300px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--sh-2);padding:.9rem;display:none}
+li.open>.dd{display:block}
+.dd p{font-size:.82rem;color:var(--muted);margin:0 0 .5rem;padding:0 .5rem}
+.dd a{display:block;padding:.45rem .5rem;border-radius:var(--r-sm);color:var(--ink);text-decoration:none;font-size:.93rem}
+.dd a:hover{background:var(--paper-2)}
+.tools{display:flex;gap:.35rem;align-items:center}
+.icon-btn{width:40px;height:40px;display:inline-grid;place-items:center;border:1px solid var(--line);background:var(--card);border-radius:50%;cursor:pointer;color:var(--ink)}
+.icon-btn:hover{border-color:var(--brass)}
+.icon-btn svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+select.lang{height:40px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:0 .7rem;font:inherit;font-size:.88rem}
+.burger{display:none}
+
+/* Buttons & chips */
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.2rem;border-radius:var(--r-sm);border:1px solid var(--brand);background:var(--brand);color:var(--paper);font:600 .95rem var(--sans);text-decoration:none;cursor:pointer;transition:transform .15s var(--ease),background .15s}
+:root[data-theme="dark"] .btn{color:#0c1423}
+.btn:hover{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)} .btn.ghost:hover{border-color:var(--brass);background:var(--brass-soft);color:var(--ink)}
+.btn.brass{background:var(--brass);border-color:var(--brass);color:#fff}
+.btn.sm{padding:.4rem .8rem;font-size:.85rem}
+.btn svg,.chip svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.chip{display:inline-flex;align-items:center;gap:.35rem;padding:.28rem .75rem;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:500 .85rem var(--sans);cursor:pointer;text-decoration:none}
+.chip:hover,.chip[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+.badge{display:inline-block;font:600 .72rem var(--sans);padding:.15rem .55rem;border-radius:4px;background:var(--brass-soft);color:var(--brass);border:1px solid color-mix(in srgb,var(--brass) 35%,transparent)}
+.badge.ok{background:var(--teal-soft);color:var(--teal);border-color:color-mix(in srgb,var(--teal) 35%,transparent)}
+.badge.warn{background:#f6dede;color:var(--danger);border-color:#e4b8b8}
+:root[data-theme="dark"] .badge.warn{background:#3a1c1c;border-color:#5a2c2c}
+.row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+
+/* Sections */
+.sec{padding:clamp(2.6rem,6vw,5rem) 0}
+.sec.alt{background:var(--paper-2)}
+.sec.dark{background:linear-gradient(135deg,var(--hero-a),var(--hero-b));color:var(--on-hero)}
+.sec.dark h2,.sec.dark h3{color:var(--on-hero)} .sec.dark .muted{color:#b9c5cf} .sec.dark a:not(.btn){color:#bfe4df}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:1.5rem;margin-bottom:2rem;flex-wrap:wrap}
+.sec-head p{margin:0;color:var(--muted);max-width:60ch}
+.sec.dark .sec-head p{color:#b9c5cf}
+.kicker{color:var(--brass);font:600 .9rem var(--sans);margin-bottom:.4rem;display:block}
+.grid{display:grid;gap:1.25rem}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))} .g3{grid-template-columns:repeat(3,minmax(0,1fr))} .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.split{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center}
+
+/* Hero */
+.hero{background:radial-gradient(1200px 600px at 85% 20%,#1d4a55 0%,transparent 60%),linear-gradient(135deg,var(--hero-a),var(--hero-b));color:var(--on-hero);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:2.5rem;align-items:center;padding:clamp(2.5rem,6vw,5.5rem) 0}
+.hero h1{color:var(--on-hero);margin-bottom:.45em} .hero p.lead{font-size:1.18rem;color:#cfd9de;max-width:56ch}
+.hero .kicker{color:#e3c27a}
+.entry{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:1.8rem}
+.entry a{display:block;padding:1rem;border:1px solid rgba(255,255,255,.2);border-radius:var(--r-md);color:var(--on-hero);text-decoration:none;background:rgba(255,255,255,.05);transition:background .2s,border-color .2s}
+.entry a:hover{background:rgba(255,255,255,.12);border-color:#e3c27a;color:#fff}
+.entry b{display:block;font-family:var(--serif);font-size:1.1rem} .entry span{font-size:.85rem;color:#b9c5cf}
+.rings{width:100%;max-width:520px;margin-inline:auto;display:block}
+.rings .ring{cursor:pointer;transition:fill .3s,stroke .3s}
+.rings .ring:hover,.rings .ring.on{fill:rgba(227,194,122,.16);stroke:#e3c27a}
+.rings text{font:600 13px var(--sans);fill:#e8eeee;pointer-events:none}
+.rings .spin{transform-origin:260px 260px;animation:spin 140s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ring-note{min-height:5.2em;font-size:.95rem;color:#cfd9de;text-align:center;max-width:44ch;margin:.6rem auto 0}
+
+/* Cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--sh-1);transition:box-shadow .2s,border-color .2s;color:var(--ink);text-decoration:none}
+a.card:hover,.card.hov:hover{box-shadow:var(--sh-2);border-color:var(--brass);color:var(--ink)}
+.card .art{height:120px;position:relative;background:var(--paper-2)} .card .art svg{width:100%;height:100%;display:block}
+.card .body{padding:1.1rem 1.2rem 1.25rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
+.card h3{margin:0;font-size:1.15rem} .card p{margin:0;font-size:.93rem;color:var(--ink-2)}
+.card .meta{margin-top:auto;padding-top:.6rem;display:flex;gap:.4rem;flex-wrap:wrap;align-items:center}
+.card.pad{padding:1.3rem 1.4rem}
+.ico{width:44px;height:44px;border-radius:10px;background:var(--teal-soft);display:grid;place-items:center;color:var(--teal);margin-bottom:.6rem}
+.ico svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.play{position:absolute;inset:0;display:grid;place-items:center;background:rgba(10,20,35,.25);border:0;width:100%;cursor:pointer;color:#fff}
+.play span{width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.92);color:#10213a;display:grid;place-items:center}
+.play svg{width:22px;height:22px;fill:currentColor;stroke:none}
+.dur{position:absolute;right:8px;bottom:8px;background:rgba(10,20,35,.8);color:#fff;font-size:.75rem;padding:.1rem .45rem;border-radius:4px}
+
+/* Tabs / accordion */
+.tabs{display:flex;gap:.3rem;border-bottom:1px solid var(--line);margin-bottom:1.6rem;overflow-x:auto;scrollbar-width:thin}
+.tab{border:0;background:none;padding:.8rem 1.1rem;font:600 .95rem var(--sans);color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+.tab:hover{color:var(--ink)} .tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--brass)}
+.panel[hidden]{display:none}
+details.acc{border:1px solid var(--line);border-radius:var(--r-md);background:var(--card);margin-bottom:.7rem;overflow:hidden}
+details.acc summary{list-style:none;cursor:pointer;padding:1rem 1.2rem;font:600 1.02rem var(--serif);display:flex;justify-content:space-between;gap:1rem;align-items:center}
+details.acc summary::-webkit-details-marker{display:none}
+details.acc summary::after{content:"+";font:400 1.5rem var(--sans);color:var(--brass);transition:transform .2s}
+details.acc[open] summary::after{transform:rotate(45deg)}
+details.acc .in{padding:0 1.2rem 1.2rem;border-top:1px solid var(--line)}
+.qa-part{padding:.8rem 0;border-bottom:1px dashed var(--line)} .qa-part:last-child{border:0}
+.qa-part h4{font:600 .86rem var(--sans);color:var(--teal);margin:0 0 .25rem}
+.qa-part.diff{background:var(--brass-soft);margin:0 -1.2rem;padding:.8rem 1.2rem}
+
+/* Placeholder + draft */
+.ph{border:1.5px dashed color-mix(in srgb,var(--brass) 60%,transparent);background:color-mix(in srgb,var(--brass-soft) 60%,transparent);border-radius:var(--r-sm);padding:.6rem .85rem;font-size:.9rem;color:var(--ink-2)}
+.ph::before{content:"Placeholder · ";font-weight:700;color:var(--brass)}
+.ph.nolabel::before{content:""}
+.draftbar{display:flex;gap:.6rem;align-items:center;font-size:.85rem;color:var(--muted);margin-bottom:1rem}
+
+/* Source tags (blueprint mode) */
+.stag{display:none;font:700 .68rem var(--sans);padding:.1rem .45rem;border-radius:3px;margin-left:.5rem;vertical-align:middle;letter-spacing:.02em}
+body.tags .stag{display:inline-block}
+.stag[data-t="pdf"]{background:#dcebe8;color:#14504b} .stag[data-t="der"]{background:#e6e0f2;color:#463a66} .stag[data-t="brief"]{background:#dde8f6;color:#1f4a80} .stag[data-t="rec"]{background:#f1e8d2;color:#7a5a14}
+
+/* Timeline / structure / flow */
+.tl{display:flex;gap:.4rem;overflow-x:auto;padding:.4rem 0 1rem;border-bottom:2px solid var(--line)}
+.tl button{flex:none;border:1px solid var(--line);background:var(--card);padding:.5rem .9rem;border-radius:var(--r-sm);cursor:pointer;font:600 .92rem var(--serif);color:var(--ink)}
+.tl button[aria-pressed="true"]{background:var(--brand);color:var(--paper);border-color:var(--brand)}
+:root[data-theme="dark"] .tl button[aria-pressed="true"]{color:#0c1423}
+.detail{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--brass);border-radius:var(--r-md);padding:1.2rem 1.4rem;margin-top:1.2rem}
+.struct{display:grid;gap:.5rem;justify-items:center}
+.struct button{border:1px solid var(--line);background:var(--card);padding:.8rem 1rem;border-radius:var(--r-sm);cursor:pointer;font:600 .95rem var(--sans);color:var(--ink);text-align:left;display:flex;justify-content:space-between;gap:1rem}
+.struct button small{color:var(--muted);font-weight:500}
+.struct button[aria-pressed="true"]{background:var(--teal);color:#fff;border-color:var(--teal)} .struct button[aria-pressed="true"] small{color:#d4ece9}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:.8rem;counter-reset:s}
+.flow>div{border:1px solid var(--line);background:var(--card);border-radius:var(--r-md);padding:1rem;position:relative;counter-increment:s}
+.flow>div::before{content:counter(s);position:absolute;top:-12px;left:12px;background:var(--brass);color:#fff;font:700 .8rem var(--sans);width:24px;height:24px;border-radius:50%;display:grid;place-items:center}
+.flow h4{margin-top:.3rem}
+.stepper{display:grid;gap:1rem;counter-reset:st}
+.stepper>div{border-left:3px solid var(--teal);padding:.2rem 0 .2rem 1.1rem;position:relative}
+.stepper h4{margin:0 0 .15rem;color:var(--teal)}
+
+/* Tables */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r-md);background:var(--card)}
+table.tbl{border-collapse:collapse;width:100%;font-size:.9rem}
+.tbl th,.tbl td{padding:.65rem .85rem;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{background:var(--paper-2);font-weight:700;position:sticky;top:0}
+.tbl tr:last-child td{border:0}
+
+/* Forms */
+.field{margin-bottom:1rem} .field label{display:block;font-weight:600;font-size:.9rem;margin-bottom:.3rem}
+.field input,.field select,.field textarea,.sinput{width:100%;padding:.7rem .85rem;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--card);color:var(--ink);font:inherit}
+.field textarea{min-height:120px;resize:vertical}
+.field .err{display:none;color:var(--danger);font-size:.84rem;margin-top:.25rem}
+.field.bad input,.field.bad select,.field.bad textarea{border-color:var(--danger)} .field.bad .err{display:block}
+.field .help{font-size:.82rem;color:var(--muted);margin-top:.2rem}
+.check{display:flex;gap:.6rem;align-items:flex-start;font-size:.9rem}
+.success{border:1px solid var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--card));padding:1.2rem 1.4rem;border-radius:var(--r-md)}
+
+/* Breadcrumbs */
+.crumbs{padding:1rem 0 0;font-size:.86rem;color:var(--muted)} .crumbs ol{display:flex;gap:.45rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.crumbs li{margin:0} .crumbs li+li::before{content:"/";margin-right:.45rem;color:var(--line)} .crumbs a{color:var(--muted)}
+.page-head{padding:1.6rem 0 2rem;border-bottom:1px solid var(--line);margin-bottom:0}
+.page-head p.lead{font-size:1.15rem;color:var(--ink-2)}
+
+/* Overlays */
+.modal-bg{position:fixed;inset:0;background:rgba(8,15,28,.7);z-index:90;display:grid;place-items:center;padding:1rem;animation:fade .18s}
+.modal{background:var(--card);border-radius:var(--r-lg);width:min(920px,100%);max-height:92vh;overflow:auto;box-shadow:var(--sh-2);position:relative}
+.modal .mh{display:flex;justify-content:space-between;gap:1rem;padding:1.1rem 1.4rem;border-bottom:1px solid var(--line);align-items:start}
+.modal .mb{padding:1.2rem 1.4rem 1.5rem}
+.player{aspect-ratio:16/9;background:linear-gradient(135deg,#0d1b30,#1d4a55);border-radius:var(--r-md);overflow:hidden;position:relative;display:grid;place-items:center;color:#e8eeee;text-align:center;padding:1.2rem}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--brand);color:var(--paper);padding:.7rem 1.1rem;border-radius:8px;z-index:120;opacity:0;pointer-events:none;transition:.25s;max-width:90vw}
+:root[data-theme="dark"] .toast{color:#0c1423}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+#totop{position:fixed;left:18px;bottom:18px;z-index:40;opacity:0;pointer-events:none;transition:.2s}
+#totop.on{opacity:1;pointer-events:auto}
+.term{border:0;background:none;padding:0;font:inherit;color:inherit;border-bottom:1.5px dotted var(--brass);cursor:help}
+.term:hover{color:var(--brass)}
+#pop{position:absolute;z-index:95;background:var(--card);border:1px solid var(--brass);border-radius:var(--r-md);box-shadow:var(--sh-2);padding:.85rem 1rem;max-width:330px;font-size:.9rem;display:none}
+#pop b{font-family:var(--serif);font-size:1.05rem;display:block}
+
+/* AI assistant */
+#fab{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;gap:.5rem;align-items:center;background:var(--brand);color:var(--paper);border:0;border-radius:999px;padding:.8rem 1.15rem;font:600 .95rem var(--sans);cursor:pointer;box-shadow:var(--sh-2)}
+:root[data-theme="dark"] #fab{color:#0c1423}
+#fab svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8}
+#fab:hover{background:var(--teal);color:#fff}
+.assistant{position:fixed;right:18px;bottom:78px;width:min(420px,calc(100vw - 24px));height:min(640px,calc(100vh - 110px));background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:0 20px 60px rgba(8,15,28,.3);z-index:70;display:none;flex-direction:column;overflow:hidden}
+.assistant.on{display:flex}
+.as-head{padding:.85rem 1rem;background:linear-gradient(135deg,var(--hero-a),var(--hero-b));color:var(--on-hero);display:flex;justify-content:space-between;gap:.5rem;align-items:center}
+.as-head b{font-family:var(--serif);font-size:1.05rem;display:block} .as-head small{color:#bfe4df}
+.as-head .icon-btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.3);width:34px;height:34px}
+.as-ctx{padding:.6rem 1rem;background:var(--paper-2);font-size:.83rem;border-bottom:1px solid var(--line)}
+.as-chips{display:flex;gap:.35rem;flex-wrap:wrap;margin-top:.4rem}
+.as-msgs{flex:1;overflow:auto;padding:1rem;display:flex;flex-direction:column;gap:.8rem;background:var(--paper)}
+.msg{max-width:92%;padding:.7rem .9rem;border-radius:12px;font-size:.93rem;line-height:1.55}
+.msg.u{align-self:flex-end;background:var(--brand);color:var(--paper);border-bottom-right-radius:3px}
+:root[data-theme="dark"] .msg.u{color:#0c1423}
+.msg.a{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:3px}
+.msg.a p{max-width:none;margin:0 0 .6em}
+.msg .src{font-size:.82rem;border-top:1px solid var(--line);margin-top:.6rem;padding-top:.5rem}
+.msg .src ol{margin:.2rem 0 0;padding-left:1.1rem}
+.msg .rel{display:flex;gap:.3rem;flex-wrap:wrap;margin-top:.5rem}
+.msg details{font-size:.8rem;margin-top:.5rem;color:var(--muted)}
+.cite{font-size:.75rem;vertical-align:super;color:var(--teal);font-weight:700}
+.typing span{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--muted);margin-right:3px;animation:bl 1s infinite} .typing span:nth-child(2){animation-delay:.15s} .typing span:nth-child(3){animation-delay:.3s}
+@keyframes bl{50%{opacity:.2}}
+.as-form{display:flex;gap:.5rem;padding:.7rem;border-top:1px solid var(--line);background:var(--card)}
+.as-form input{flex:1;padding:.65rem .8rem;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--paper);color:var(--ink);font:inherit}
+.as-note{font-size:.72rem;color:var(--muted);padding:0 .8rem .6rem;background:var(--card)}
+
+/* Search page */
+.sbox{display:flex;gap:.5rem}.sbox input{flex:1;font-size:1.1rem;padding:.9rem 1.1rem}
+.sugg{display:flex;gap:.4rem;flex-wrap:wrap;margin:.8rem 0}
+.result{display:grid;grid-template-columns:auto 1fr;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--line)}
+.result h3{margin:0 0 .15rem;font-size:1.1rem} .result h3 a{text-decoration:none;color:var(--ink)} .result h3 a:hover{color:var(--teal)}
+.result p{margin:0;font-size:.93rem;color:var(--ink-2)}
+.aisum{border:1px solid var(--teal);background:color-mix(in srgb,var(--teal-soft) 55%,var(--card));border-radius:var(--r-md);padding:1.1rem 1.3rem;margin:1.2rem 0}
+.aisum h3{display:flex;gap:.5rem;align-items:center;font:700 .95rem var(--sans);color:var(--teal);margin:0 0 .5rem}
+
+/* Blueprint pages */
+.swatch{height:76px;border-radius:var(--r-sm);border:1px solid var(--line);display:flex;align-items:end;padding:.4rem .5rem;font:600 .75rem var(--sans)}
+.tree{list-style:none;padding-left:1.2rem;border-left:1px solid var(--line);margin:.2rem 0 .2rem .4rem} .tree.root{border:0;padding:0;margin:0}
+.tree li{margin:.1rem 0} .tree a{text-decoration:none}
+.journey{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center;margin:.5rem 0 1.2rem}
+.journey a{padding:.35rem .7rem;border-radius:6px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:.88rem}
+.journey i{color:var(--brass);font-style:normal}
+.arch{display:grid;gap:.8rem}
+.arch .lane{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.7rem;padding:1rem;border:1px dashed var(--line);border-radius:var(--r-md);background:var(--card)}
+.arch .lane>h4{grid-column:1/-1;margin:0;font:700 .85rem var(--sans);color:var(--teal)}
+.arch .node{border:1px solid var(--line);border-radius:var(--r-sm);padding:.6rem .75rem;font-size:.86rem;background:var(--paper)}
+.arch .node.sim{border-color:var(--brass);background:var(--brass-soft)}
+.plan label{display:flex;gap:.6rem;align-items:flex-start;margin:.3rem 0}
+.bar-prog{height:8px;border-radius:4px;background:var(--paper-2);overflow:hidden} .bar-prog i{display:block;height:100%;background:var(--teal);transition:width .3s}
+
+/* Footer */
+footer.site{background:var(--hero-a);color:#c3cdd6;padding:3.2rem 0 1.5rem;margin-top:0;font-size:.92rem}
+footer.site h4{color:#fff;font:700 .95rem var(--sans);margin-bottom:.6rem} footer.site a{color:#c3cdd6;text-decoration:none;display:block;padding:.15rem 0} footer.site a:hover{color:#e3c27a}
+footer .fine{border-top:1px solid rgba(255,255,255,.14);margin-top:2rem;padding-top:1.2rem;font-size:.82rem;display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}
+
+/* Responsive */
+@media (max-width:1180px){
+  .burger{display:inline-grid}
+  nav.primary{position:fixed;inset:0 0 0 auto;width:min(380px,100%);background:var(--paper);transform:translateX(100%);transition:transform .25s var(--ease);padding:5rem 1rem 2rem;overflow:auto;z-index:80;border-left:1px solid var(--line)}
+  nav.primary.on{transform:none}
+  nav.primary>ul{flex-direction:column}
+  .nav-link{width:100%;justify-content:space-between;padding:.8rem}
+  .dd{position:static;box-shadow:none;border:0;padding:0 0 .5rem .6rem;min-width:0;background:transparent}
+  .navclose{position:fixed;top:16px;right:16px;z-index:90}
+  .hero .wrap,.split{grid-template-columns:1fr}
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr))} .g3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .flow{grid-template-columns:1fr 1fr}
+}
+@media (max-width:680px){
+  body{font-size:16px}
+  .g2,.g3,.g4,.entry,.flow{grid-template-columns:1fr}
+  .brand small{display:none}
+  .assistant{right:6px;bottom:6px;width:calc(100vw - 12px);height:calc(100vh - 12px);border-radius:12px}
+  #fab span{display:none}
+  .result{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{.banner,header.site,#fab,.assistant,#totop,footer.site{display:none!important}}
+
+/* --- additions: utility + nav row + selectable cards --- */
+[hidden]{display:none!important}
+main:focus{outline:none}
+code{font:.88em ui-monospace,Menlo,Consolas,monospace;background:var(--paper-2);padding:.1em .35em;border-radius:4px}
+.nav-row{display:flex;align-items:center}
+.nav-row .nav-link:first-child{flex:1}
+.caret{padding:.55rem .35rem;margin-left:-.5rem;width:auto!important}
+.caret svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.navclose{display:none}
+.sel{width:100%;border:1px solid var(--line);background:var(--card);transition:border-color .15s,box-shadow .15s}
+.sel:hover{border-color:var(--brass)}
+.sel[aria-selected="true"]{border-color:var(--brass);box-shadow:0 0 0 3px var(--brass-soft)}
+.ph b{color:var(--ink)}
+@media (max-width:1180px){.navclose{display:inline-grid}.nav-row{width:100%}}
+.hero .wrap>*,.split>*,.grid>*{min-width:0}
+@media (max-width:1180px){
+  header.site{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--paper)}
+  nav.primary{visibility:hidden}
+  nav.primary.on{visibility:visible}
+}
+.page-head h1{font-size:clamp(1.9rem,3.6vw,2.9rem);max-width:26ch}
+.page-head+section.sec,.page-head+.sec{padding-top:2.2rem}
+@media (max-width:1360px){.brand small{display:none}}
+.brand small{white-space:nowrap}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="banner" id="banner"></div>
+<header class="site" id="hdr"></header>
+<main id="main" tabindex="-1"><noscript><div class="wrap sec"><h1>JavaScript is required</h1><p>This interactive prototype runs entirely in your browser and needs JavaScript. No data leaves your computer.</p></div></noscript></main>
+<footer class="site" id="ftr"></footer>
+<button class="icon-btn" id="totop" data-act="totop"></button>
+<button id="fab" aria-haspopup="dialog" aria-expanded="false" data-act-none><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/></svg><span>Ask RSS Friends</span></button>
+<section class="assistant" id="assistant" role="dialog" aria-label="Ask RSS Friends assistant"></section>
+<div id="pop" role="tooltip"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+/* data.js – all prototype content lives here (easy to edit; maps to future CMS fields).
+   RULES: facts from the PDF are marked src:'pdf'. Everything else is DRAFT and must be verified
+   against primary sources before publication. No statistics are invented. */
+'use strict';
+let CUR_LANG = 'en';
+const DRAFT = 'Draft – needs verification';
+const I18N_HI = {
+  'Philosophy':'दर्शन','Contributions':'योगदान','RSS in Action':'कार्य में संघ','Events & Ideas':'कार्यक्रम और विचार',
+  'Questions & Dialogue':'प्रश्न और संवाद','Get Involved':'जुड़ें','Understand':'समझें','Discover':'खोजें','Connect':'जुड़ें',
+  'Search':'खोज','About':'परिचय','Glossary':'शब्दावली','Resources':'संसाधन','Ask RSS Friends':'पूछें','Home':'मुख्य पृष्ठ',
+  'Understand the ideas.':'विचारों को समझें।','Discover the work.':'कार्य को जानें।','Connect with the people.':'लोगों से जुड़ें।'
+};
+const tr = s => (CUR_LANG === 'hi' && I18N_HI[s]) || s;
+
+const SECTIONS = [
+  {id:'philosophy', path:'/philosophy', label:'Philosophy', desc:'Ideas, values and worldview', icon:'compass'},
+  {id:'contributions', path:'/contributions', label:'Contributions', desc:'Service and social impact', icon:'health'},
+  {id:'in-action', path:'/in-action', label:'RSS in Action', desc:'People, programmes and stories', icon:'users'},
+  {id:'events', path:'/events', label:'Events & Ideas', desc:'Speeches, dialogue and happenings', icon:'mic'},
+  {id:'questions', path:'/questions', label:'Questions & Dialogue', desc:'FAQs and difficult questions', icon:'chat'},
+  {id:'get-involved', path:'/get-involved', label:'Get Involved', desc:'Connect, attend and collaborate', icon:'globe'}
+];
+
+/* ---------- Glossary (PDF gives 5 terms; the rest are drafts) ---------- */
+const GLOSSARY = [
+  {id:'seva', term:'Seva', def:'Service offered with a sense of responsibility, not merely personal reward.', src:'pdf'},
+  {id:'vk', term:'Vasudhaiva Kutumbakam', def:'The world is one family.', src:'pdf'},
+  {id:'dharma', term:'Dharma', def:'A framework of duty, responsibility, ethical conduct and sustaining order; its meaning depends on context.', src:'pdf'},
+  {id:'sangh', term:'Sangh', def:'An association or collective organised around shared purposes.', src:'pdf'},
+  {id:'shakha', term:'Shakha', def:'A regular local gathering for activities, training and community building.', src:'pdf'},
+  {id:'swayamsevak', term:'Swayamsevak', def:'A volunteer; the term RSS uses for its members. (Literally, one who serves of their own will.)', src:'draft'},
+  {id:'sarsanghchalak', term:'Sarsanghchalak', def:'The head of RSS, often translated as “chief” or “guide”.', src:'draft'},
+  {id:'sarkaryavah', term:'Sarkaryavah', def:'The general secretary of RSS, who leads day-to-day organisational work.', src:'draft'},
+  {id:'pracharak', term:'Pracharak', def:'A full-time volunteer who commits to working for the organisation, usually without family life or salary.', src:'draft'},
+  {id:'hindutva', term:'Hindutva', def:'A term RSS uses for a cultural idea of national identity. It is also a contested term: scholars and critics define and judge it differently.', src:'draft'},
+  {id:'hindu-rashtra', term:'Hindu Rashtra', def:'A phrase whose meaning is debated. RSS describes it as a cultural idea of national life; critics read it as implying a religious state. See Questions & Dialogue.', src:'draft'},
+  {id:'rashtra', term:'Rashtra', def:'“Nation”, often understood in RSS usage as a cultural and civilisational community rather than only a political state.', src:'draft'},
+  {id:'samarasata', term:'Samarasata', def:'Social harmony; used in RSS language for efforts to bridge social divisions, including caste divisions.', src:'draft'},
+  {id:'guru-dakshina', term:'Guru Dakshina', def:'An annual voluntary offering by members, which RSS describes as its principal source of funds.', src:'draft'},
+  {id:'prarthana', term:'Prarthana', def:'Prayer; the closing recitation at a shakha.', src:'draft'},
+  {id:'bauddhik', term:'Bauddhik', def:'An intellectual session: a talk or discussion held as part of shakha activities.', src:'draft'},
+  {id:'parivar', term:'Sangh Parivar', def:'“The Sangh family”: a popular term for RSS and the organisations associated with it. Not an official legal entity.', src:'draft'},
+  {id:'sanskriti', term:'Sanskriti', def:'Culture; the shared heritage of language, customs, values and arts.', src:'draft'}
+];
+const gl = id => GLOSSARY.find(g => g.id === id);
+
+/* ---------- Philosophy: 7 topics from PDF §3.1, each with 3 layers ---------- */
+const PHIL = [
+ {id:'hindu-hindutva', short:'Hindu, Hindutva and Hindu Rashtra', title:'What does RSS mean by Hindu, Hindutva and Hindu Rashtra?', icon:'compass', sensitive:true,
+  l1:`RSS uses the word Hindu mainly to describe a shared cultural and civilisational heritage of the Indian subcontinent, rather than membership of a single religious creed. It uses {{hindutva}} for the idea of that cultural identity, and describes {{hindu-rashtra}} as a cultural idea of national life, not a religious state. These are RSS’s stated positions. Scholars and critics read the terms differently, and the words carry different meanings in different contexts.`,
+  l2:`Imagine a street where families of different faiths share a school, a water supply and local festivals. RSS says that “Hindu” is the name it gives to the cultural thread running through such shared life: language, customs, hospitality to guests, respect for elders. Whether people accept this framing is part of an open public debate, which is why this site also presents differing interpretations (see Questions & Dialogue).`,
+  l3:`Deeper reading should combine RSS primary sources (speeches by its heads, official publications) with independent academic work, including critical scholarship.`,
+  refs:['RSS primary source: statement on Hindu identity','Academic perspective: scholarly analysis of Hindutva','Critical perspective: published criticism and RSS response'],
+  qs:['what does rss mean by hindu','what is hindutva','what is hindu rashtra'], kw:['hindu','hindutva','rashtra','identity','culture','civilisation']},
+ {id:'society-family', short:'Society as a family', title:'What is the idea of society as a family?', icon:'users',
+  l1:`RSS describes society as an extended family: people owe one another the care, responsibility and loyalty that family members feel, well beyond their own household. The idea connects to {{vk}}, “the world is one family”.`,
+  l2:`At a family wedding, nobody asks who is “responsible” for chairs, food or guests; people simply pitch in. The idea of society as a family extends this instinct to the neighbourhood: noticing the elderly neighbour who lives alone, or helping a classmate who cannot afford books, without waiting to be asked.`,
+  l3:`Deeper discussion covers how family-based metaphors for society are used in Indian thought, and where scholars see strengths and limits of the metaphor.`,
+  refs:['RSS primary source: talks on family and society','Academic discussion: community and civil society in India'],
+  qs:['what is society as a family','how does rss see society'], kw:['family','society','community','kutumbakam','neighbourhood']},
+ {id:'individual-nation', short:'Individual, family, society, nation', title:'What is the relationship between individual, family, society and nation?', icon:'globe', diagram:true,
+  l1:`RSS describes these four as nested circles rather than competing interests: a person grows through character, a family passes on values, society shares responsibility, and the nation is the wider community that people belong to. In its view, strengthening each circle strengthens the others.`,
+  l2:`A student who learns honesty at home, practises teamwork in a neighbourhood club and later volunteers after a flood is moving outward through the circles. The diagram on this page shows the four circles: select each one to read how RSS describes it.`,
+  l3:`Deeper questions include how this model relates to individual rights, to the state, and to minority communities. Scholars differ, and primary and critical sources should sit side by side.`,
+  refs:['RSS primary source: organisational objectives','Academic perspective: nation, state and community'],
+  qs:['relationship between individual family society nation'], kw:['individual','nation','circles','character','society']},
+ {id:'unity-diversity', short:'Unity in diversity', title:'What does unity in diversity mean in practice?', icon:'harmony',
+  l1:`India has many languages, faiths, regions and customs. RSS says unity does not require uniformity: people can keep different ways of worship and living while sharing a sense of belonging and common responsibility.`,
+  l2:`In one city block, neighbours may celebrate different festivals yet join one another’s celebrations and help each other in emergencies. That everyday practice is what “unity in diversity” means in lived terms.`,
+  l3:`Deeper reading examines how unity and diversity are balanced in constitutional, historical and social contexts, and where critics see tension between the ideal and practice.`,
+  refs:['RSS primary source: statements on diversity','Independent analysis: pluralism in India'],
+  qs:['what does unity in diversity mean','how does rss view diversity'], kw:['unity','diversity','pluralism','respect','paths']},
+ {id:'seva-idea', short:'Seva: service without expectation', title:'What is the concept of Seva, service without expectation?', icon:'health',
+  l1:`{{seva}} means service offered with a sense of responsibility, not merely personal reward. In RSS usage the emphasis is on serving without expecting recognition or return, and on seeing the person served as part of one’s own family.`,
+  l2:`A volunteer who tutors neighbourhood children on weekends, or a group that clears a flooded street, is performing seva in everyday terms. The test is the attitude: responsibility and respect, not credit.`,
+  l3:`Deeper reading looks at the history of service traditions in India, how RSS-linked organisations organise seva today, and independent evaluations of such work.`,
+  refs:['RSS primary source: service activity reports','Independent evaluation of service programmes'],
+  qs:['what is seva','what is service without expectation'], kw:['seva','service','volunteer','responsibility']},
+ {id:'mutuality-oneness', short:'Mutuality, trust and universal oneness', title:'What are the ideas of mutuality, trust and universal oneness?', icon:'harmony',
+  l1:`Mutuality means people depend on one another; trust is what lets that dependence work; “universal oneness” is the idea, expressed in {{vk}}, that humanity shares a common bond. RSS presents these as the basis for dialogue across differences.`,
+  l2:`When two neighbours with different backgrounds share tools, watch each other’s homes and help in illness, trust grows from repeated small acts. The Universal Oneness Celebration (New York, 29 August 2026) took this idea as its theme.`,
+  l3:`Deeper reading draws on speeches from the Universal Oneness Celebration, philosophical texts, and contemporary writing on trust and social capital.`,
+  refs:['Universal Oneness Celebration speeches','Academic perspective: trust and social cohesion'],
+  qs:['what is universal oneness','what is mutuality and trust'], kw:['oneness','trust','mutuality','dialogue','vasudhaiva']},
+ {id:'modern-world', short:'RSS and its role in the modern world', title:'How does RSS understand its role in the modern world?', icon:'globe',
+  l1:`RSS describes its role as character-building and social organisation, working through volunteers at local level, and engaging contemporary themes such as social harmony, service, the environment and youth. It also takes part in dialogue with people outside its membership.`,
+  l2:`In a modern city, a neighbourhood {{shakha}} may combine exercise, discussion and volunteering plans for the weekend. Such local activity is, in RSS’s description, the way its role is carried out day to day.`,
+  l3:`Deeper reading considers how RSS’s role is assessed by supporters, researchers and critics, including questions of politics, nationalism and inclusion.`,
+  refs:['RSS primary source: annual reports','Academic perspective: RSS in contemporary India','Journalistic perspectives (multiple)'],
+  qs:['what is the role of rss','how does rss see modern world'], kw:['modern','role','contemporary','volunteers','dialogue']}
+];
+
+/* ---------- Contributions: 7 themes from PDF §3.2 ---------- */
+const THEMES = [
+ {id:'education', title:'Education', icon:'book', see:'Schools, learning support, mentoring and educational access', indicative:['School networks','After-school tutoring','Mentoring and scholarships']},
+ {id:'healthcare', title:'Healthcare', icon:'health', see:'Medical camps, health awareness and community support', indicative:['Medical camps','Health-awareness drives','Community support networks']},
+ {id:'disaster', title:'Disaster response', icon:'lifebuoy', see:'Relief, rehabilitation and volunteer mobilisation', indicative:['Relief distribution','Rehabilitation projects','Volunteer mobilisation']},
+ {id:'harmony', title:'Social harmony', icon:'harmony', see:'Community interaction and efforts to reduce social divisions', indicative:['Community meals and festivals','Inter-community dialogue','Anti-discrimination outreach']},
+ {id:'rural-tribal', title:'Rural and tribal development', icon:'sprout', see:'Local development, livelihoods and community initiatives', indicative:['Livelihood training','Village development','Tribal-area programmes']},
+ {id:'youth', title:'Youth development', icon:'spark', see:'Character, discipline, leadership and volunteering', indicative:['Leadership camps','Sports and fitness','Volunteer service']},
+ {id:'environment', title:'Environment', icon:'leaf', see:'Conservation, water, tree planting and sustainability', indicative:['Tree planting','Water conservation','Sustainability awareness']}
+];
+const STORY_PARTS = [
+ ['The challenge','What problem did the community face?'],
+ ['The response','What did volunteers do?'],
+ ['The people','Who participated and benefited?'],
+ ['The outcome','What measurable change occurred?'],
+ ['The evidence','Report, photographs, partner testimony or independent verification.']
+];
+const STORIES = [
+ {id:'story-education', theme:'education', title:'Education story (title to be confirmed)', place:'Region to be confirmed'},
+ {id:'story-healthcare', theme:'healthcare', title:'Healthcare story (title to be confirmed)', place:'Region to be confirmed'},
+ {id:'story-disaster', theme:'disaster', title:'Disaster-response story (title to be confirmed)', place:'Region to be confirmed'}
+];
+const ORGS = [
+ {id:'o1', name:'Seva Bharati', theme:'rural-tribal', note:'Named in the PDF as an external site to direct visitors to.', src:'pdf'},
+ {id:'o2', name:'SevaGaatha', theme:'harmony', note:'Named in the PDF as an external site (service stories).', src:'pdf'},
+ {id:'o3', name:'Vidya Bharati', theme:'education', note:'Education network associated with the Sangh family. Leadership to confirm inclusion.', src:'draft'},
+ {id:'o4', name:'Vanvasi Kalyan Ashram', theme:'rural-tribal', note:'Tribal-area welfare organisation associated with the Sangh family. Leadership to confirm inclusion.', src:'draft'},
+ {id:'o5', name:'Sewa International', theme:'disaster', note:'Humanitarian and relief organisation associated with the Sangh family. Leadership to confirm inclusion.', src:'draft'}
+];
+
+/* ---------- Q&D: 8 questions from PDF §3.6 ---------- */
+const QA = [
+ {id:'party', topic:'Politics', q:'What is the difference between RSS and a political party?',
+  fair:'RSS says it is not a political party, yet it is widely discussed as politically influential. How do the two claims fit together?',
+  pos:'RSS describes itself as a social and cultural organisation that does not contest elections as an organisation.', src_pos:'RSS constitution / official statements (link pending)',
+  ctx:'Political parties in India register with the Election Commission; RSS is not registered as a party. The Bharatiya Janata Party (BJP) is a separate, registered party.',
+  ev:'Election Commission register of parties; RSS organisational documents (pending).',
+  diff:'Critics argue that RSS influences politics through people and affiliated bodies. RSS responds that its volunteers are free to choose their own political affiliations.'},
+ {id:'hindu-identity', topic:'Identity', q:'What does RSS mean by Hindu identity?',
+  fair:'Does “Hindu identity” in RSS usage describe a religion, a culture or a nationality, and where does that leave people of other faiths?',
+  pos:'RSS describes Hindu identity as a cultural and civilisational heritage shared by people of India regardless of their mode of worship.', src_pos:'RSS statements on Hindu identity (link pending)',
+  ctx:'The word “Hindu” has historical roots in geographic and cultural descriptions of the Indian subcontinent; modern usage mixes religious, cultural and political meanings.',
+  ev:'Primary speeches and academic analyses (pending).',
+  diff:'Critics argue that this framing can marginalise religious minorities; supporters argue that it is inclusive. Scholars disagree.'},
+ {id:'religious-diversity', topic:'Society', q:'How does RSS view religious diversity?',
+  fair:'RSS says it respects different paths of worship. How does that statement compare with the experience of religious minorities?',
+  pos:'RSS describes its philosophy in terms that include diversity and respect for different paths (as summarised on rss.org in the PDF).', src_pos:'rss.org philosophy pages (link pending)',
+  ctx:'India is home to many faiths including Hinduism, Islam, Christianity, Sikhism, Buddhism and Jainism, and its constitution provides for religious freedom.',
+  ev:'RSS statements, interfaith events and independent reports (pending).',
+  diff:'Critics cite specific incidents and rhetoric they see as inconsistent with these statements; RSS rejects such characterisations. Sources should be presented side by side.'},
+ {id:'bjp', topic:'Politics', q:'What is the relationship between RSS and the BJP?',
+  fair:'Is the BJP independent of RSS, or is RSS its ideological and organisational parent?',
+  pos:'RSS states that it is independent and that the BJP is an autonomous political party.', src_pos:'RSS statements (link pending)',
+  ctx:'The BJP was founded in 1980 as a successor to the Bharatiya Jana Sangh (1951). Several senior BJP figures have been RSS volunteers.',
+  ev:'Party documents, public statements and press coverage (pending).',
+  diff:'Analysts describe various degrees of influence and coordination; RSS and the BJP each emphasise autonomy.'},
+ {id:'caste', topic:'Society', q:'What has RSS done to address caste discrimination?',
+  fair:'Caste discrimination persists in India. What has RSS actually done about it, and is it enough?',
+  pos:'RSS states opposition to untouchability and promotes social harmony ({{samarasata}}) through community programmes.', src_pos:'RSS statements and programme reports (link pending)',
+  ctx:'Caste discrimination is prohibited by the Indian constitution; many organisations and governments work on the issue.',
+  ev:'Programme reports and independent evaluations (pending). Measurable data must show how it was collected.',
+  diff:'Critics question how far the organisation’s own leadership and practices reflect these goals; supporters point to service and community initiatives.'},
+ {id:'women', topic:'Society', q:'How do women participate in the broader Sangh ecosystem?',
+  fair:'Why are women not part of RSS shakhas, and what roles do they hold in the wider family of organisations?',
+  pos:'RSS shakhas are for men. A separate women’s organisation, the Rashtra Sevika Samiti, was founded in 1936 by Lakshmibai Kelkar, and affiliated organisations have women members and leaders.', src_pos:'Rashtra Sevika Samiti and RSS materials (link pending)',
+  ctx:'Parallel organisational structures for women exist in the Sangh family; their scale and decision-making role are matters for factual documentation.',
+  ev:'Organisation documents and membership data, if available (pending).',
+  diff:'Critics see this as exclusion of women from the core organisation; supporters describe complementary parallel structures.'},
+ {id:'criticism', topic:'History', q:'What does RSS respond to criticism of its ideology and history?',
+  fair:'What are the strongest criticisms of RSS, and what is RSS’s specific, factual reply to each?',
+  pos:'RSS’s position on specific criticisms should be quoted from primary sources, not paraphrased by this site.', src_pos:'Primary sources (links pending)',
+  ctx:'RSS was banned in 1948 after the assassination of Mahatma Gandhi (lifted in 1949), during the Emergency (1975–77) and in 1992–93. RSS maintains it was not responsible for the assassination.',
+  ev:'Government orders, court records and historical studies (pending).',
+  diff:'Historians disagree on RSS’s role in the independence era and on specific events. The site should link to credible criticism, as the PDF requires.'},
+ {id:'india-world', topic:'World', q:'What does RSS believe about India’s place in the world?',
+  fair:'Is RSS’s view of India’s role in the world a vision of global contribution, or a form of nationalism?',
+  pos:'RSS speaks of India offering ideas such as {{vk}} for global well-being.', src_pos:'RSS speeches and Universal Oneness Celebration (link pending)',
+  ctx:'The Universal Oneness Celebration (New York, 29 August 2026) addressed unity, dialogue and shared human values.',
+  ev:'Event transcripts and speeches (pending).',
+  diff:'Critics interpret the language of civilisational contribution as nationalism; supporters see it as cultural dialogue.'}
+];
+
+/* ---------- Videos & audio (all placeholders – no approved URLs yet) ---------- */
+const VIDEOS = [
+ {id:'rss-3min', title:'RSS in 3 minutes', topic:'Introduction', fmt:'RSS explained', len:'2–3 min', kind:'watch', desc:'Planned: what RSS is, why it exists and what it does.', moments:[['0:00','What RSS is'],['1:00','Why it exists'],['2:00','What it does today']], rel:['rss:overview','phil:society-family']},
+ {id:'idea-seva', title:'One idea: Seva', topic:'Philosophy', fmt:'One philosophical idea', len:'60–90 sec', kind:'watch', desc:'Planned: service without expectation, explained through an everyday example.', moments:[['0:00','The idea'],['0:30','An everyday example']], rel:['phil:seva-idea','gl:seva']},
+ {id:'idea-family', title:'One idea: society as a family', topic:'Philosophy', fmt:'One philosophical idea', len:'60–90 sec', kind:'watch', desc:'Planned: the idea of extended family applied to a neighbourhood.', moments:[['0:00','The idea'],['0:40','In a neighbourhood']], rel:['phil:society-family','gl:vk']},
+ {id:'idea-diversity', title:'One idea: unity in diversity', topic:'Philosophy', fmt:'One philosophical idea', len:'60–90 sec', kind:'watch', desc:'Planned: how unity and diversity coexist in practice.', moments:[['0:00','The idea'],['0:45','What it looks like']], rel:['phil:unity-diversity']},
+ {id:'story-edu', title:'Service story: education', topic:'Contributions', fmt:'One service story', len:'3–5 min', kind:'watch', desc:'Planned: a documented education initiative in the five-part story format.', moments:[['0:00','The challenge'],['1:00','The response'],['2:30','The outcome']], rel:['theme:education','story:story-education']},
+ {id:'story-health', title:'Service story: healthcare', topic:'Contributions', fmt:'One service story', len:'3–5 min', kind:'watch', desc:'Planned: a documented healthcare initiative in the five-part story format.', moments:[['0:00','The challenge'],['1:00','The response'],['2:30','The outcome']], rel:['theme:healthcare','story:story-healthcare']},
+ {id:'uoc-highlights', title:'Universal Oneness Celebration: highlights', topic:'Events', fmt:'Event highlights', len:'1–3 min', kind:'watch', desc:'Planned: highlights of the New York event, 29 August 2026.', moments:[['0:00','Opening'],['0:45','Key moments']], rel:['evt:uoc']},
+ {id:'uoc-full', title:'Universal Oneness Celebration: full event', topic:'Events', fmt:'Full speech', len:'20–60 min', kind:'watch', desc:'Planned: full recording with summary, timestamps, transcript and subtitles.', moments:[['0:00','Welcome'],['10:00','Keynote'],['35:00','Dialogue']], rel:['evt:uoc','phil:mutuality-oneness']},
+ {id:'pod-trust', title:'Podcast: building trust across differences', topic:'Dialogue', fmt:'Podcast conversation', len:'20–40 min', kind:'listen', desc:'Planned: a conversation about trust between communities.', moments:[['0:00','Introduction'],['12:00','Practical examples']], rel:['phil:mutuality-oneness']},
+ {id:'pod-civ', title:'Podcast: Indian civilisational ideas in global conversation', topic:'Dialogue', fmt:'Podcast conversation', len:'20–40 min', kind:'listen', desc:'Planned: what Indian civilisational ideas can contribute to global conversations.', moments:[['0:00','Introduction'],['15:00','Global relevance']], rel:['phil:modern-world']},
+ {id:'speech-1', title:'Full speech (speaker to be confirmed)', topic:'Ideas', fmt:'Full speech', len:'20–60 min', kind:'listen', desc:'Planned: audio version of a major speech, with transcript.', moments:[['0:00','Opening'],['20:00','Main argument']], rel:['phil:individual-nation']},
+ {id:'interview-1', title:'Interviews with participants', topic:'Events', fmt:'Interview', len:'3–8 min', kind:'watch', desc:'Planned: attendee and participant interviews from the New York event.', moments:[['0:00','Interview 1'],['3:00','Interview 2']], rel:['evt:uoc']}
+];
+const MEDIA = [
+ {id:'m1', outlet:'[Outlet name]', persp:'Supportive', type:'News report', title:'Sample entry: event coverage', note:'Context: summary of what the item covers and why it is included.'},
+ {id:'m2', outlet:'[Outlet name]', persp:'Neutral', type:'News report', title:'Sample entry: explanatory coverage', note:'Context: neutral explainer on the organisation.'},
+ {id:'m3', outlet:'[Outlet name]', persp:'Critical', type:'Opinion', title:'Sample entry: critical opinion', note:'Context: critical view, with RSS response linked where available. The PDF requires including credible external perspectives, including criticism.'},
+ {id:'m4', outlet:'[Outlet name]', persp:'Neutral', type:'Analysis', title:'Sample entry: academic analysis', note:'Context: scholarly article with citation.'},
+ {id:'m5', outlet:'[Outlet name]', persp:'Supportive', type:'Interview', title:'Sample entry: interview', note:'Context: interview with a participant.'},
+ {id:'m6', outlet:'[Outlet name]', persp:'Critical', type:'News report', title:'Sample entry: reporting on registration', note:'Context: coverage of the US registration and outreach activities (the PDF notes recent coverage).'}
+];
+const EVENTS = [
+ {id:'e1', title:'Universal Oneness Celebration', region:'North America', place:'New York', date:'29 August 2026', status:'Held', real:true, url:'/events/universal-oneness'},
+ {id:'e2', title:'Sample: public lecture on service', region:'Europe', place:'City to be confirmed', date:'Date to be confirmed', status:'Sample', real:false},
+ {id:'e3', title:'Sample: university discussion', region:'North America', place:'Campus to be confirmed', date:'Date to be confirmed', status:'Sample', real:false},
+ {id:'e4', title:'Sample: community cultural programme', region:'Asia-Pacific', place:'City to be confirmed', date:'Date to be confirmed', status:'Sample', real:false},
+ {id:'e5', title:'Sample: online global conversation', region:'Online', place:'Online', date:'Date to be confirmed', status:'Sample', real:false},
+ {id:'e6', title:'Sample: volunteer story evening', region:'India', place:'City to be confirmed', date:'Date to be confirmed', status:'Sample', real:false}
+];
+const RESOURCES = [
+ {aud:'Universities', icon:'book', items:['Study guide to RSS philosophy','Speaker list','Research resource list','Discussion topics']},
+ {aud:'Journalists', icon:'doc', items:['Media kit','Fact sheet','Biographies','Source documents','Press contacts']},
+ {aud:'Diaspora communities', icon:'globe', items:['Local events','Volunteer stories','Cultural programmes','Community connections']},
+ {aud:'Civil society', icon:'users', items:['Service case studies','Collaboration opportunities','Shared social challenges']}
+];
+
+/* ---------- RSS explained: timeline, structure, shakha flow (ALL DRAFT) ---------- */
+const TIMELINE = [
+ {y:'1925', t:'Founding', d:'RSS is founded in Nagpur on Vijayadashami by K. B. Hedgewar, with the stated aim of organising and building the character of society.'},
+ {y:'1936', t:'Women’s organisation', d:'The Rashtra Sevika Samiti, a separate women’s organisation, is founded by Lakshmibai Kelkar.'},
+ {y:'1940', t:'Second head', d:'M. S. Golwalkar succeeds Hedgewar as Sarsanghchalak and leads the organisation for over three decades.'},
+ {y:'1948–49', t:'First ban', d:'RSS is banned after the assassination of Mahatma Gandhi; the ban is lifted in 1949. RSS maintains it was not responsible; historians discuss the episode extensively.'},
+ {y:'1951', t:'Jana Sangh', d:'The Bharatiya Jana Sangh, a political party, is founded; the BJP later emerges (1980) as its successor. RSS and these parties are separate organisations.'},
+ {y:'1975–77', t:'Emergency', d:'RSS is banned during the Emergency; many members take part in the opposition to it.'},
+ {y:'1992–93', t:'Third ban', d:'RSS is banned after the Babri Masjid demolition; a tribunal later finds the ban unjustified and it is lifted in 1993.'},
+ {y:'2025', t:'Centenary', d:'RSS marks 100 years since its founding.'},
+ {y:'2026', t:'Universal Oneness Celebration', d:'RSS Friends holds the Universal Oneness Celebration in New York on 29 August 2026 (per the PDF).'}
+];
+const STRUCT = [
+ {lvl:'National', name:'All-India level', d:'Led by the {{sarsanghchalak}} (head) and the {{sarkaryavah}} (general secretary), who guide overall direction.'},
+ {lvl:'Region', name:'Kshetra', d:'Groups several provinces and coordinates their work.'},
+ {lvl:'Province', name:'Prant', d:'Oversees work in a state or part of a state.'},
+ {lvl:'Division', name:'Vibhag', d:'Groups districts within a province.'},
+ {lvl:'District', name:'Jila', d:'Coordinates the work in a district.'},
+ {lvl:'Block / town', name:'Khand / Nagar', d:'Coordinates clusters in a block or town.'},
+ {lvl:'Cluster', name:'Mandal', d:'A cluster of villages or neighbourhoods with several shakhas.'},
+ {lvl:'Local', name:'Shakha', d:'The basic unit: a regular local gathering for activities, training and community building ({{shakha}}).'}
+];
+const SHAKHA_FLOW = [
+ ['Gather','Members assemble at a fixed place and time, usually in an open space.'],
+ ['Exercise and games','Physical activities, yoga and group games build fitness and teamwork.'],
+ ['Discussion','A short {{bauddhik}} (talk or discussion) on a value, event or social topic.'],
+ ['Songs and announcements','Group songs and information on service activities and plans.'],
+ ['Prayer and close','The {{prarthana}} (prayer) is recited and the group disperses.']
+];
+
+/* ---------- Sitemap, plan, KPIs, traceability, gaps ---------- */
+const PLAN = [
+ {phase:'Days 1–30: Foundation and clarity', items:['Rewrite homepage and mission','Create global navigation','Build Philosophy and About RSS Friends pages','Establish editorial and fact-checking guidelines','Create the RSS Friends disclosure page','Consolidate contact information']},
+ {phase:'Days 31–60: Content and storytelling', items:['Publish 10 philosophy explainers','Publish 10 documented service stories','Produce one 3-minute RSS introduction video','Build the Universal Oneness event page','Publish a comprehensive FAQ','Add subtitles and transcripts to key videos']},
+ {phase:'Days 61–90: Global engagement', items:['Launch question-and-answer channel','Publish university and media resource kits','Start a monthly global conversation (marked ?? in PDF)','Create a calendar of upcoming events (marked ?? in PDF)','Launch newsletter (marked ?? in PDF)','Begin language expansion']}
+];
+const KPIS = [
+ ['Visitors from outside India','International reach','visit_country'],
+ ['First-time visitor engagement','Whether the website attracts new audiences','first_visit_engaged'],
+ ['Philosophy page completion','Whether visitors understand core ideas','philosophy_layer_read'],
+ ['Video completion rate','Whether content holds attention','video_complete'],
+ ['Service-story engagement','Whether contributions resonate','story_engaged'],
+ ['Newsletter subscriptions','Whether visitors want ongoing information','newsletter_signup'],
+ ['Event registrations','Whether digital interest converts into participation','event_register'],
+ ['Questions submitted','Whether the platform encourages dialogue','question_submit'],
+ ['University/media resource downloads','Whether the content is useful to institutions','resource_download'],
+ ['Return visitors','Whether RSS Friends becomes a trusted resource','return_visit']
+];
+const JOURNEYS = [
+ {who:'A curious first-time visitor', steps:[['Home','/'],['RSS in 3 minutes','/#video'],['Seva','/philosophy/seva-idea'],['A service story','/contributions/stories'],['Subscribe','/get-involved/newsletter']]},
+ {who:'A researcher or student', steps:[['Philosophy','/philosophy'],['Layer 3: deeper thought','/philosophy/hindu-hindutva'],['Glossary','/glossary'],['University kit','/resources'],['Invite a speaker','/get-involved/invite']]},
+ {who:'A journalist', steps:[['About & Disclosures','/about'],['Media library','/events/media'],['Questions & Dialogue','/questions'],['Media kit','/resources'],['Press contact','/get-involved/contact']]},
+ {who:'A diaspora community member', steps:[['Home','/'],['RSS around the world','/in-action/world'],['Find an event','/get-involved/events'],['Volunteer stories','/in-action/stories'],['Contact','/get-involved/contact']]},
+ {who:'Someone with a difficult question', steps:[['Search or ask the assistant','/search'],['Questions & Dialogue','/questions'],['Primary sources','/about'],['Ask a question','/get-involved/ask']]}
+];
+/* type: pdf = explicit in PDF; der = derived from PDF; brief = your additional brief; rec = recommendation */
+const TRACE = [
+ ['R01','§1.0','Become the most accessible, transparent, engaging global platform for understanding RSS','pdf','Whole site','/'],
+ ['R02','§1.0','Give people resources to understand RSS for themselves; do not only assert that RSS is misunderstood','pdf','Philosophy, Contributions, Q&D','/philosophy'],
+ ['R03','§1.0','Combine knowledge centre, human storytelling, research credibility, global community and open dialogue','pdf','Site-wide structure','/'],
+ ['R04','§2.0','Compelling global welcome with clear explanation of RSS','pdf','Home hero; RSS explained','/rss-explained'],
+ ['R05','§2.0','Structured, accessible explanation of philosophy and values','pdf','Philosophy section','/philosophy'],
+ ['R06','§2.0','Searchable media library with context and source diversity','pdf','Events & Ideas: Media library','/events/media'],
+ ['R07','§2.0, §4.0','Permanent Universal Oneness event page / microsite','pdf','UOC microsite','/events/universal-oneness'],
+ ['R08','§2.0, §5.0','Detailed About RSS Friends & Disclosures page','pdf','About & Disclosures','/about'],
+ ['R09','§2.0','Separate contact channels: media, research, events, questions, partnerships','pdf','Get Involved: Contact','/get-involved/contact'],
+ ['R10','§2.0','Explain RSS in its own terms first, then respond to criticism with specific facts','pdf','Home order; Q&D structure','/questions'],
+ ['R11','§3.0','Six major sections as primary navigation','pdf','Header navigation','/'],
+ ['R12','§3.1','Seven philosophy topics in simple language with everyday examples','pdf','Philosophy topic pages','/philosophy'],
+ ['R13','§3.1','Three topic layers: in simple words, in everyday life, in deeper thought','pdf','Layer tabs on each topic','/philosophy/seva-idea'],
+ ['R14','§3.2','Contributions organised by seven human needs','pdf','Contributions: By need','/contributions'],
+ ['R15','§3.2','Five-part impact-story format','pdf','Story pages','/contributions/story/story-education'],
+ ['R16','§3.2','Feature a couple of initiatives and direct to other sites (Seva Bharati, SevaGaatha)','pdf','Initiative directory','/contributions/directory'],
+ ['R17','§3.3','Eight-part homepage sequence','pdf','Home','/'],
+ ['R18','§3.4','Watch, Listen, Explore, Discuss formats','pdf','Events & Ideas tabs','/events'],
+ ['R19','§3.4','Recommended content formats and lengths','pdf','Video library tags','/events/watch'],
+ ['R20','§3.4','Long speeches: summary, key ideas/timestamps, transcript, subtitles, audio, related topics','pdf','Media detail dialog','/events/listen'],
+ ['R21','§3.5','English primary; start English + Hindi; later others','pdf','Language switcher (skeleton)','/'],
+ ['R22','§3.5','Explain Indian concepts without prior knowledge; glossary of 50–100 terms','pdf','Glossary; term pop-overs','/glossary'],
+ ['R23','§3.6','Questions & Dialogue with eight named questions','pdf','Questions & Dialogue','/questions'],
+ ['R24','§3.6','Five-part answer structure per question','pdf','Question accordions','/questions'],
+ ['R25','§4.0','Event microsite components (video, speeches, summary, quotes, interviews, coverage, reflections)','pdf','UOC microsite','/events/universal-oneness'],
+ ['R26','§4.0','Follow-up content turning one event into a long-term resource','pdf','UOC: follow-up questions','/events/universal-oneness'],
+ ['R27','§5.0','Disclosure page with seven specified items','pdf','About & Disclosures','/about'],
+ ['R28','§5.0','Editorial credibility principles','pdf','About: Editorial principles','/about'],
+ ['R29','§5.0','Consolidate or assign the two email addresses','pdf','Contact; gap report','/get-involved/contact'],
+ ['R30','§6.0','Resource kits for universities, journalists, diaspora, civil society','pdf','Resource library','/resources'],
+ ['R31','§6.0','Interactive features: ask a question, invite a speaker, find an event, initiative database, presentation downloads, newsletter, podcast/YouTube','pdf','Get Involved; Contributions; Resources','/get-involved'],
+ ['R32','§7.0','Three-month implementation plan','pdf','Blueprint: 90-day plan','/blueprint/plan'],
+ ['R33','§8.0','Ten KPIs and “meaningful global engagement”','pdf','Blueprint: KPIs','/blueprint/kpis'],
+ ['D01','§3.1, §3.5','Term pop-overs linking text to glossary','der','Site-wide','/glossary'],
+ ['D02','§3.1','Interactive diagram of individual → family → society → nation','der','Philosophy topic 3; hero','/philosophy/individual-nation'],
+ ['D03','§3.5','“What is a Shakha / Sangh” explained visually (process flow, structure diagram)','der','RSS explained','/rss-explained/structure'],
+ ['D04','§5.0','Visible corrections log','der','About','/about'],
+ ['D05','§3.2, §3.6','Evidence and source chips on stories and answers','der','Stories; Q&D','/questions'],
+ ['B01','Brief §5','AI assistant (simulated RAG) with citations and “not found” behaviour','brief','Assistant panel','/'],
+ ['B02','Brief §5','Contextual assistance on the current page','brief','Assistant panel','/philosophy'],
+ ['B03','Brief §5','Advanced search with suggestions, AI summaries, videos','brief','Search','/search'],
+ ['B04','Brief §6','YouTube embeds, galleries, test-embed tool','brief','Watch gallery','/events/watch'],
+ ['B05','Brief §9','Offline, no external CDN, no API keys','brief','Entire package','/blueprint/architecture'],
+ ['C01','Rec.','WCAG 2.2 AA accessibility statement and audit','rec','Footer; handover','/blueprint/architecture'],
+ ['C02','Rec.','Content workflow: draft, reviewed, approved, with source IDs','rec','CMS spec','/blueprint/architecture'],
+ ['C03','Rec.','Privacy-first analytics and consent for event measurement','rec','Architecture','/blueprint/kpis'],
+ ['C04','Rec.','Structured data and multilingual SEO (hreflang)','rec','Architecture','/blueprint/architecture']
+];
+const GAPS = [
+ ['G01','Brand','No logo, colours or fonts in the PDF. The prototype uses a neutral institutional system.','Supply brand guide or approve the proposed system','Leadership'],
+ ['G02','Media','No approved photographs or video links. Abstract illustrations and YouTube placeholders are used.','Provide approved assets and YouTube URLs','Content team'],
+ ['G03','Philosophy','Topic text is drafted from general knowledge and the PDF’s definitions; primary sources are not yet linked.','Verify against RSS primary sources; add links','Editorial board'],
+ ['G04','Q&D','RSS’s stated position on each of the eight questions needs primary-source quotation and approval.','Supply sources; approve wording','Leadership, editorial'],
+ ['G05','Stories','No named initiatives or evidence supplied. Three story slots show the five-part format only.','Select initiatives; collect evidence and permissions','Programme partners'],
+ ['G06','Outcomes','“Measurable change” requires data and an explanation of how it was collected.','Define methodology; obtain data','Research lead'],
+ ['G07','Legal','Registration and disclosure details (foreign-agent registration and others) are not in the PDF.','Legal counsel to supply wording','Legal'],
+ ['G08','Funding','Scope of funding disclosure “to the extent appropriate and legally required” is undefined.','Decide scope with counsel','Leadership, legal'],
+ ['G09','Governance','Mission and governing structure of RSS Friends not provided.','Provide structure and names','Leadership'],
+ ['G10','Contact','Two email addresses on the current site; no decision yet on consolidation.','Decide recipients per channel','Leadership'],
+ ['G11','Naming','Section 3.2 uses both “Contributions” and “RSS in Society”; “RSS in Action” is only described as people, programmes, stories.','Confirm names and scope','Leadership'],
+ ['G12','90-day plan','Monthly global conversation, events calendar and newsletter are marked with ?? in the PDF.','Decide whether to include','Leadership'],
+ ['G13','Languages','Hindi only partially shown (navigation). Philosophical terms need native editorial review.','Commission translation and review','Language leads'],
+ ['G14','Glossary','Five terms supplied; 50–100 needed. Others here are drafts.','Compile and verify full glossary','Editorial'],
+ ['G15','Facts','Timeline and structure are drafted from public knowledge and must be verified.','Fact-check each entry','Editorial'],
+ ['G16','Media policy','Rules for including critical coverage and “source diversity” are not defined.','Define inclusion criteria','Leadership'],
+ ['G17','External links','Approval needed for Seva Bharati, SevaGaatha and any other sites.','Confirm list and wording','Leadership'],
+ ['G18','Events','Event directory and calendar data not provided; sample items are labelled.','Provide events or confirm data source','Events team'],
+ ['G19','Speakers','No policy for speaker requests (eligibility, vetting).','Define policy','Leadership'],
+ ['G20','Privacy','Retention and consent for forms, newsletter and analytics not specified (GDPR/CCPA etc.).','Define policy with counsel','Legal'],
+ ['G21','Tone','PDF asks for an “emotionally compelling” homepage; the brief asks for a non-promotional tone. Prototype uses a calm human-centred tone.','Confirm tone','Leadership'],
+ ['G22','Event','PDF describes the 29 August 2026 event; confirm tense and which recordings are available.','Confirm assets','Events team'],
+ ['G23','Scope','PDF covers website only; social media is to be extended later.','Confirm phase 2','Leadership']
+];
+const SITEMAP = [
+ ['/','Home',[]],
+ ['/philosophy','Philosophy',PHIL.map(p => ['/philosophy/' + p.id, p.short])],
+ ['/contributions','Contributions',[...THEMES.map(t => ['/contributions/' + t.id, t.title]), ['/contributions/stories','Impact stories'], ['/contributions/directory','Initiative directory']]],
+ ['/in-action','RSS in Action',[['/in-action/people','People'],['/in-action/programmes','Programmes'],['/in-action/stories','Stories'],['/in-action/world','RSS around the world']]],
+ ['/events','Events & Ideas',[['/events/universal-oneness','Universal Oneness Celebration'],['/events/watch','Watch'],['/events/listen','Listen'],['/events/explore','Explore'],['/events/discuss','Discuss'],['/events/media','Media library']]],
+ ['/questions','Questions & Dialogue',QA.map(q => ['/questions/' + q.id, q.q])],
+ ['/get-involved','Get Involved',[['/get-involved/events','Find an event'],['/get-involved/ask','Ask a question'],['/get-involved/invite','Invite a speaker'],['/get-involved/newsletter','Newsletter'],['/get-involved/contact','Contact']]],
+ ['/rss-explained','RSS explained',[['/rss-explained/timeline','Timeline'],['/rss-explained/structure','Structure'],['/rss-explained/shakha','A Shakha']]],
+ ['/about','About & Disclosures',[]],
+ ['/glossary','Glossary',[]],
+ ['/resources','Resources',[]],
+ ['/search','Search',[]],
+ ['/blueprint','Blueprint (review pages)',[['/blueprint/sitemap','Sitemap'],['/blueprint/trace','Requirement mapping'],['/blueprint/gaps','Content gaps'],['/blueprint/architecture','Architecture'],['/blueprint/design','Design system'],['/blueprint/plan','90-day plan'],['/blueprint/kpis','KPIs']]]
+];
+
+</script>
+<script>
+/* search.js – builds the knowledge base ("approved content chunks") and a small TF-IDF retriever.
+   This simulates the retrieval step of a RAG pipeline. In production this module is replaced by
+   server-side semantic search over a vector index (see Blueprint > Architecture). */
+'use strict';
+const strip = h => String(h).replace(/\{\{([\w-]+)(?:\|([^}]+))?\}\}/g, (m, id, t) => t || (gl(id) ? gl(id).term : id)).replace(/<[^>]+>/g, '');
+
+function buildDocs() {
+  const D = [];
+  const add = d => D.push(Object.assign({kw:[], qs:[], draft:true, group:'article'}, d));
+  add({id:'page:home', group:'page', title:'Home: a global platform for understanding RSS', url:'/', draft:false,
+    summary:'RSS Friends is a global platform to understand RSS: its philosophy, its people, its social contributions and its role in contemporary society. It is organised around six sections: Philosophy, Contributions, RSS in Action, Events & Ideas, Questions & Dialogue and Get Involved.',
+    text:'understand discover connect global platform philosophy contributions watch listen explore', kw:['home','platform','about this website'], qs:['what is this website','what is rss friends']});
+  add({id:'rss:overview', url:'/rss-explained', title:'RSS explained', group:'page',
+    summary:'The Rashtriya Swayamsevak Sangh (RSS) is a voluntary organisation founded in 1925 in Nagpur, India, by K. B. Hedgewar. It describes its work as character-building and social service, carried out through local volunteers and regular local gatherings called shakhas.',
+    text:'rss rashtriya swayamsevak sangh founded 1925 nagpur hedgewar voluntary organisation volunteers shakha character social service history who founded', kw:['rss','founder','founded','history','organisation','what is rss'],
+    qs:['what is rss','who founded rss','tell me about rss','who started rss','what does rss stand for']});
+  add({id:'rss:timeline', url:'/rss-explained/timeline', title:'RSS timeline, 1925 to 2026', group:'article',
+    summary:'Key dates: founded 1925 in Nagpur; second head M. S. Golwalkar from 1940; bans in 1948–49, 1975–77 and 1992–93; centenary in 2025; the Universal Oneness Celebration in New York on 29 August 2026.',
+    text:TIMELINE.map(t => t.y + ' ' + t.t + ' ' + t.d).join(' '), kw:['timeline','history','ban','emergency','centenary','1925'], qs:['history of rss','when was rss banned','rss timeline']});
+  add({id:'rss:structure', url:'/rss-explained/structure', title:'How the Sangh is organised', group:'article',
+    summary:'RSS is organised as nested territorial units: the local shakha, grouped into mandals, khands or towns, districts, divisions, provinces and regions, up to the all-India level led by the Sarsanghchalak (head) and the Sarkaryavah (general secretary).',
+    text:STRUCT.map(s => s.lvl + ' ' + s.name + ' ' + strip(s.d)).join(' ') + ' organisational structure hierarchy levels how the sangh functions', kw:['structure','organisation','hierarchy','levels','functions','sarsanghchalak','sarkaryavah'],
+    qs:['how does the sangh function','what is the organisational structure','how is rss organised','how does rss work','how is rss structured']});
+  add({id:'rss:shakha', url:'/rss-explained/shakha', title:'What happens at a Shakha', group:'article',
+    summary:'A shakha is a regular local gathering for activities, training and community building. A typical session includes gathering, exercise and games, a short discussion, songs and announcements, and a closing prayer.',
+    text:SHAKHA_FLOW.map(s => s[0] + ' ' + strip(s[1])).join(' ') + ' shakha branch gathering daily weekly', kw:['shakha','branch','gathering','daily'], qs:['what is a shakha','what happens at a shakha','what is shakha']});
+  PHIL.forEach(p => add({id:'phil:' + p.id, url:'/philosophy/' + p.id, title:p.title,
+    summary:strip(p.l1), text:strip(p.l1 + ' ' + p.l2 + ' ' + p.l3), kw:p.kw, qs:p.qs}));
+  THEMES.forEach(t => add({id:'theme:' + t.id, url:'/contributions/' + t.id, title:'Contributions: ' + t.title,
+    summary:'Visitors should be able to discover: ' + t.see.toLowerCase() + '. Documented initiatives, evidence and external links are to be supplied.', text:t.see + ' ' + t.indicative.join(' ') + ' service contribution impact', kw:[t.title.toLowerCase(), 'service', 'contribution'], qs:['what does rss do for ' + t.title.toLowerCase()]}));
+  STORIES.forEach(s => add({id:'story:' + s.id, url:'/contributions/story/' + s.id, title:s.title,
+    summary:'A template slot using the five-part impact-story format (challenge, response, people, outcome, evidence). Content is awaiting a documented initiative.', text:'impact story challenge response people outcome evidence ' + s.theme, kw:['story','impact','evidence']}));
+  QA.forEach(q => add({id:'qa:' + q.id, url:'/questions/' + q.id, title:q.q,
+    summary:strip(q.pos) + ' ' + strip(q.diff), text:[q.q, q.fair, q.pos, q.ctx, q.ev, q.diff].map(strip).join(' '), kw:[q.topic.toLowerCase(), 'question', 'criticism'], qs:[q.q.toLowerCase().replace(/[?]/g, '')]}));
+  GLOSSARY.forEach(g => add({id:'gl:' + g.id, group:'glossary', url:'/glossary#' + g.id, title:g.term, summary:g.def, text:g.term + ' ' + g.def, kw:[g.term.toLowerCase()], draft:g.src !== 'pdf',
+    qs:['what is ' + g.term.toLowerCase(), 'what does ' + g.term.toLowerCase() + ' mean', 'meaning of ' + g.term.toLowerCase()]}));
+  VIDEOS.forEach(v => add({id:'vid:' + v.id, group:'video', url:'/events/' + (v.kind === 'listen' ? 'listen' : 'watch') + '?v=' + v.id, title:v.title, summary:v.desc + ' (' + v.len + ')', text:v.title + ' ' + v.desc + ' ' + v.topic + ' ' + v.fmt, kw:['video', v.topic.toLowerCase(), v.kind === 'listen' ? 'audio podcast listen' : 'watch'], vid:v.id}));
+  add({id:'evt:uoc', url:'/events/universal-oneness', title:'Universal Oneness Celebration, New York, 29 August 2026', draft:false,
+    summary:'The Universal Oneness Celebration was held in New York on 29 August 2026 as a gathering around unity, dialogue and shared human values. The event page is planned as a permanent resource with video, speeches, transcripts, summary, quotations, interviews, media coverage and reflections.',
+    text:'universal oneness celebration new york 29 august 2026 unity dialogue shared human values speeches video transcripts follow up trust across differences', kw:['event','oneness','new york','celebration'], qs:['what is the universal oneness celebration','tell me about the new york event']});
+  add({id:'page:about', group:'page', url:'/about', title:'About RSS Friends and disclosures', draft:true,
+    summary:'The current RSS Friends website carries a disclosure that it is a registered foreign agent disseminating information on behalf of RSS. This page is designed to explain who RSS Friends is, its mission and governance, its relationship with RSS, activities, funding, legal registrations and how information is verified. Details are placeholders pending legal review.',
+    text:'about rss friends disclosures foreign agent registration funding governance mission editorial principles corrections transparency verify information', kw:['about','disclosure','foreign agent','funding','transparency','registration','who is rss friends'], qs:['who is rss friends','is rss friends a foreign agent','who funds rss friends']});
+  add({id:'page:glossary', group:'page', url:'/glossary', title:'Glossary of Indian and RSS terms', draft:true, summary:'A glossary explaining terms such as Seva, Dharma, Sangh and Shakha for readers with no prior knowledge. The PDF calls for 50–100 terms.', text:'glossary terms meaning definitions', kw:['glossary','terms','meaning'], qs:['explain terms']});
+  add({id:'page:resources', group:'resource', url:'/resources', title:'Resource library for universities, journalists, diaspora and civil society', draft:true,
+    summary:'Resource kits for four audiences: study guides and speaker lists for universities; media kits, fact sheets and press contacts for journalists; local events and volunteer stories for diaspora communities; and case studies for civil society.',
+    text:RESOURCES.map(r => r.aud + ' ' + r.items.join(' ')).join(' ') + ' download presentation kit', kw:['resources','download','media kit','study guide','presentation'], qs:['download a presentation about rss']});
+  add({id:'page:involved', group:'page', url:'/get-involved', title:'Get involved: attend, ask, invite, collaborate', draft:true,
+    summary:'Visitors can find an event near them, submit a question about RSS, request an RSS speaker, subscribe to the monthly newsletter, or contact separate channels for media, research, events, questions and partnerships.',
+    text:'get involved attend event ask question invite speaker newsletter contact partnership collaborate volunteer', kw:['contact','involved','invite','newsletter','events near me'], qs:['how can i get involved','how do i contact rss friends','invite a speaker']});
+  add({id:'page:media', group:'page', url:'/events/media', title:'Media library: coverage from multiple perspectives', draft:true,
+    summary:'A searchable library of media coverage, each item with context and a perspective label (supportive, neutral or critical), to show source diversity.', text:'media coverage library perspectives critical supportive press news', kw:['media','press','coverage'], qs:['media coverage']});
+  add({id:'page:contrib', group:'page', url:'/contributions', title:'Contributions: service organised by human need', draft:true,
+    summary:'The contributions section organises service by seven human needs: education, healthcare, disaster response, social harmony, rural and tribal development, youth development and environment. Each featured initiative uses a five-part impact-story format.', text:'contributions service social impact education healthcare disaster harmony rural tribal youth environment', kw:['contributions','service','impact','what does rss do'], qs:['what does rss do','what work does rss do','what are rss contributions']});
+  return D;
+}
+
+const STOP = new Set('a an the is are was were be been being of to in on for and or but with by at from as it its this that these those what who whom which how why when where does do did can could should would about into than then so if not no i me my we our you your tell please give show more info information there their they them has have had'.split(' '));
+const SYN = {organization:'organisation', organizational:'organisation', organisational:'organisation', organised:'organise', organized:'organise', summarize:'summarise', civilization:'civilisation',
+  charity:'seva', hospital:'healthcare', health:'healthcare', school:'education', schools:'education', flood:'disaster', relief:'disaster', trees:'environment', tree:'environment',
+  structured:'structure', hierarchy:'structure', function:'structure', works:'structure', funding:'funding', funds:'funding', funded:'funding', founder:'founded', started:'founded', founded:'founded',
+  female:'women', woman:'women', videos:'video', clip:'video', podcasts:'podcast', speakers:'speaker', terms:'term', meaning:'mean', means:'mean'};
+const norm = s => String(s).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9\u0900-\u097f\s-]/g, ' ').replace(/\s+/g, ' ').trim();
+function stem(w) {
+  w = SYN[w] || w;
+  if (w.length > 4) { if (w.endsWith('ies')) w = w.slice(0, -3) + 'y'; else if (w.endsWith('s') && !w.endsWith('ss')) w = w.slice(0, -1); }
+  return SYN[w] || w;
+}
+const toks = s => norm(s).split(' ').filter(w => w && !STOP.has(w)).map(stem);
+
+let DOCS = [], IDX = null;
+function buildIndex() {
+  DOCS = buildDocs();
+  const df = {};
+  const docs = DOCS.map(d => {
+    const title = new Set(toks(d.title)), kw = new Set(toks(d.kw.join(' '))), tf = {};
+    toks(d.text + ' ' + d.summary + ' ' + d.qs.join(' ')).forEach(t => tf[t] = (tf[t] || 0) + 1);
+    new Set([...title, ...kw, ...Object.keys(tf)]).forEach(t => df[t] = (df[t] || 0) + 1);
+    return {d, title, kw, tf, nqs:d.qs.map(norm), nt:norm(d.title)};
+  });
+  IDX = {docs, df, N:docs.length};
+}
+function searchDocs(q, opt) {
+  opt = opt || {};
+  if (!IDX) buildIndex();
+  const nq = norm(q), qt = [...new Set(toks(q))];
+  if (!qt.length) return [];
+  const out = [];
+  IDX.docs.forEach(x => {
+    if (opt.group && x.d.group !== opt.group) return;
+    let s = 0;
+    qt.forEach(t => {
+      const idf = Math.log(1 + IDX.N / (IDX.df[t] || 1));
+      let w = 0;
+      if (x.title.has(t)) w += 3;
+      if (x.kw.has(t)) w += 2;
+      if (x.tf[t]) w += Math.min(x.tf[t], 3) * 0.6;
+      s += idf * w;
+    });
+    x.nqs.forEach(p => { if (p && (nq === p || nq.includes(p) || (p.length > 12 && p.includes(nq) && nq.length > 8))) s += 12; });
+    if (x.nt && nq.length > 4 && x.nt.includes(nq)) s += 6;
+    if (s > 0) out.push({doc:x.d, score:s});
+  });
+  out.sort((a, b) => b.score - a.score);
+  return out.slice(0, opt.limit || 12);
+}
+const MIN_SCORE = 5.5;
+function relatedDocs(id, n) {
+  if (!IDX) buildIndex();
+  const d = DOCS.find(x => x.id === id); if (!d) return [];
+  return searchDocs(d.kw.length ? d.kw.join(' ') : d.title, {limit:n + 4}).filter(r => r.doc.id !== id && r.doc.group !== 'glossary').slice(0, n);
+}
+const SUGGESTIONS = ['What is RSS?', 'What is a Shakha?', 'How does the Sangh function?', 'What is the organisational structure?', 'What is Seva?', 'Who founded RSS?', 'What is the difference between RSS and a political party?', 'What is the relationship between RSS and the BJP?', 'How does RSS view religious diversity?', 'What does Hindutva mean?', 'What is universal oneness?', 'Tell me about the New York event', 'Show videos about service', 'How do women participate?', 'Who is RSS Friends?', 'How can I invite a speaker?', 'What has RSS done about caste discrimination?', 'Explain Vasudhaiva Kutumbakam'];
+function suggest(q) {
+  const n = norm(q); if (!n) return SUGGESTIONS.slice(0, 6);
+  return SUGGESTIONS.filter(s => norm(s).includes(n) || n.split(' ').every(w => norm(s).includes(w))).slice(0, 6);
+}
+const TYPE_LABEL = {page:'Page', article:'Article', video:'Video', glossary:'Glossary', resource:'Resource'};
+if (typeof module !== 'undefined') module.exports = {};
+
+</script>
+<script>
+/* ui.js – small reusable helpers: DOM, icons, generative art, templating, toast, download, forms */
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const ICONS = {
+  book:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5V21"/>',
+  health:'<path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/>',
+  lifebuoy:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M5.6 5.6l3.6 3.6M14.8 14.8l3.6 3.6M18.4 5.6l-3.6 3.6M9.2 14.8l-3.6 3.6"/>',
+  harmony:'<circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/>',
+  sprout:'<path d="M12 21v-9"/><path d="M12 12c0-4 3-6 7-6 0 4-3 6-7 6z"/><path d="M12 14c0-3-2-5-6-5 0 3 2 5 6 5z"/>',
+  spark:'<path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/>',
+  leaf:'<path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15z"/><path d="M5 19l8-8"/>',
+  play:'<circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5z"/>',
+  headphones:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/>',
+  compass:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+  chat:'<path d="M4 5h16v11H9l-5 4z"/>',
+  search:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',
+  mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+  cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+  users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6 6.5-6s6.5 2 6.5 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c3 0 4.5 2 4.5 5"/>',
+  mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+  doc:'<path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5"/>',
+  shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
+  download:'<path d="M12 4v11M7 11l5 5 5-5M4 20h16"/>',
+  arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+  menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
+  close:'<path d="M6 6l12 12M18 6L6 18"/>',
+  moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+  up:'<path d="M12 19V5M6 11l6-6 6 6"/>',
+  check:'<path d="M5 12l5 5 9-10"/>',
+  send:'<path d="M4 12l16-8-6 16-3-7z"/>'
+};
+const ic = (n, s) => `<svg viewBox="0 0 24 24" aria-hidden="true"${s ? ` style="width:${s}px;height:${s}px"` : ''}>${ICONS[n] || ''}</svg>`;
+
+/* Deterministic generative illustrations (no photos available; placeholders for approved imagery) */
+function hsh(s) { let h = 2166136261; for (const c of String(s)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+function rng(seed) { let s = seed; return () => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; }; }
+const PALS = [['#10213a','#1f5f5b'],['#183c4a','#9a7324'],['#2a2c55','#1f5f5b'],['#16324a','#5b4a7a'],['#12353a','#9a7324'],['#2b3350','#3f7a74']];
+function art(key, kind) {
+  const H = hsh(key), r = rng(H), p = PALS[H % PALS.length], id = 'g' + (H % 99999);
+  const k = kind || ['rings', 'waves', 'dots', 'arcs'][H % 4];
+  let sh = '';
+  if (k === 'rings') for (let i = 0; i < 7; i++) sh += `<circle cx="${80 + r() * 240}" cy="${40 + r() * 120}" r="${18 + i * 17}" fill="none" stroke="rgba(255,255,255,${(.07 + r() * .13).toFixed(2)})" stroke-width="1.4"/>`;
+  if (k === 'waves') for (let i = 0; i < 6; i++) { const y = 30 + i * 28; sh += `<path d="M0 ${y} C 100 ${y - 24 + r() * 30}, 200 ${y + 24 - r() * 30}, 400 ${y}" fill="none" stroke="rgba(255,255,255,${(.08 + r() * .12).toFixed(2)})" stroke-width="1.4"/>`; }
+  if (k === 'dots') for (let i = 0; i < 40; i++) sh += `<circle cx="${r() * 400}" cy="${r() * 200}" r="${1 + r() * 4}" fill="rgba(255,255,255,${(.1 + r() * .25).toFixed(2)})"/>`;
+  if (k === 'arcs') for (let i = 0; i < 5; i++) sh += `<path d="M${r() * 400} 200 A ${60 + i * 28} ${60 + i * 28} 0 0 1 ${r() * 400} 0" fill="none" stroke="rgba(255,255,255,${(.08 + r() * .14).toFixed(2)})" stroke-width="1.5"/>`;
+  return `<svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Decorative illustration; approved photograph to be supplied"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${p[0]}"/><stop offset="1" stop-color="${p[1]}"/></linearGradient></defs><rect width="400" height="200" fill="url(#${id})"/>${sh}</svg>`;
+}
+
+/* Template helpers */
+function T(s) { // {{id}} or {{id|label}} -> glossary pop-over trigger
+  return String(s).replace(/\{\{([\w-]+)(?:\|([^}]+))?\}\}/g, (m, id, t) => { const g = gl(id); return g ? `<button class="term" type="button" data-act="term" data-term="${id}">${esc(t || g.term)}</button>` : esc(id); });
+}
+const tag = (t, ref) => `<span class="stag" data-t="${t}" title="${{pdf:'Explicit in the PDF',der:'Derived from the PDF',brief:'From your additional brief',rec:'Additional recommendation'}[t]}">${{pdf:'PDF',der:'Derived',brief:'Brief',rec:'Recommended'}[t]}${ref ? ' ' + ref : ''}</span>`;
+const badgeDraft = () => `<span class="badge" title="Content awaiting verification against primary sources">${DRAFT}</span>`;
+const ph = (t, nolabel) => `<div class="ph${nolabel ? ' nolabel' : ''}">${t}</div>`;
+const a = (path, label, cls) => `<a class="${cls || ''}" href="#${path}">${label}</a>`;
+const btn = (path, label, cls, icon) => `<a class="btn ${cls || ''}" href="#${path}">${label}${icon ? ic(icon) : ''}</a>`;
+function head(kicker, title, sub, t) { return `<div class="sec-head"><div>${kicker ? `<span class="kicker">${kicker}</span>` : ''}<h2>${title}${t || ''}</h2></div>${sub ? `<p>${sub}</p>` : ''}</div>`; }
+function tabsHtml(group, items, active) {
+  return `<div class="tabs" role="tablist" aria-label="${esc(group)}">${items.map(([id, label]) => `<button class="tab" role="tab" id="t-${group}-${id}" aria-selected="${id === active}" aria-controls="p-${group}-${id}" data-act="tab" data-group="${group}" data-tab="${id}">${label}</button>`).join('')}</div>`;
+}
+const panel = (group, id, active, html) => `<div class="panel" role="tabpanel" id="p-${group}-${id}" aria-labelledby="t-${group}-${id}" data-group="${group}" data-panel="${id}"${id === active ? '' : ' hidden'}>${html}</div>`;
+function card({href, title, text, art:k, icon, meta, cls}) {
+  const inner = `${k ? `<div class="art">${art(k)}</div>` : ''}<div class="body">${icon ? `<div class="ico">${ic(icon)}</div>` : ''}<h3>${title}</h3>${text ? `<p>${text}</p>` : ''}${meta ? `<div class="meta">${meta}</div>` : ''}</div>`;
+  return href ? `<a class="card ${cls || ''}" href="#${href}">${inner}</a>` : `<div class="card hov ${cls || ''}">${inner}</div>`;
+}
+function videoCard(v) {
+  return `<div class="card hov"><div class="art">${art('v' + v.id, 'waves')}<button class="play" data-act="video" data-id="${v.id}" aria-label="Open ${esc(v.title)}"><span>${v.kind === 'listen' ? ic('headphones') : '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>'}</span></button><span class="dur">${v.len}</span></div><div class="body"><h3>${esc(v.title)}</h3><p>${esc(v.desc)}</p><div class="meta"><span class="badge ok">${v.topic}</span><span class="badge">${v.fmt}</span></div></div></div>`;
+}
+
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('on'), 3200); }
+function downloadText(name, text) {
+  const b = new Blob([text], {type:'text/plain;charset=utf-8'}), u = URL.createObjectURL(b), l = document.createElement('a');
+  l.href = u; l.download = name; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 500);
+  toast('Downloaded: ' + name);
+}
+function openModal(html, label) {
+  closeModal();
+  const bg = document.createElement('div'); bg.className = 'modal-bg'; bg.id = 'modal';
+  bg.innerHTML = `<div class="modal" role="dialog" aria-modal="true" aria-label="${esc(label || 'Dialog')}">${html}</div>`;
+  bg.addEventListener('click', e => { if (e.target === bg) closeModal(); });
+  document.body.appendChild(bg); document.body.style.overflow = 'hidden';
+  const f = $('button,[href],input', bg); f && f.focus();
+}
+function closeModal() { const m = $('#modal'); if (m) m.remove(); document.body.style.overflow = ''; }
+
+/* Forms: declarative fields, validation, simulated submit */
+function formHtml(id, fields, submit, intro) {
+  return `<form data-form="${id}" novalidate>${intro ? `<p class="muted small">${intro}</p>` : ''}${fields.map(f => {
+    const n = `${id}-${f.name}`, req = f.req ? ' required aria-required="true"' : '';
+    let c;
+    if (f.type === 'select') c = `<select id="${n}" name="${f.name}"${req}><option value="">Select…</option>${f.options.map(o => `<option>${o}</option>`).join('')}</select>`;
+    else if (f.type === 'textarea') c = `<textarea id="${n}" name="${f.name}"${req} ${f.min ? `minlength="${f.min}"` : ''}></textarea>`;
+    else if (f.type === 'check') return `<div class="field"><label class="check"><input type="checkbox" id="${n}" name="${f.name}"${req}> <span>${f.label}</span></label><div class="err" role="alert"></div></div>`;
+    else c = `<input id="${n}" name="${f.name}" type="${f.type || 'text'}"${req} autocomplete="${f.ac || 'off'}">`;
+    return `<div class="field"><label for="${n}">${f.label}${f.req ? ' <span aria-hidden="true">*</span>' : ''}</label>${c}${f.help ? `<div class="help">${f.help}</div>` : ''}<div class="err" role="alert"></div></div>`;
+  }).join('')}<button class="btn" type="submit">${submit}</button> <span class="muted small">Prototype: nothing is sent or stored.</span></form>`;
+}
+function validateForm(form) {
+  let ok = true, first = null;
+  $$('.field', form).forEach(f => {
+    const i = $('input,select,textarea', f), e = $('.err', f); if (!i) return;
+    let m = '';
+    if (i.type === 'checkbox') { if (i.required && !i.checked) m = 'Please confirm to continue.'; }
+    else if (i.required && !i.value.trim()) m = 'This field is required.';
+    else if (i.type === 'email' && i.value && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(i.value)) m = 'Enter a valid email address, for example name@example.org.';
+    else if (i.minLength > 0 && i.value && i.value.trim().length < i.minLength) m = `Please write at least ${i.minLength} characters.`;
+    e.textContent = m; f.classList.toggle('bad', !!m);
+    if (m) { ok = false; first = first || i; }
+  });
+  if (first) first.focus();
+  return ok;
+}
+
+</script>
+<script>
+/* pages.js – every page of the site as a function returning {title, crumbs, html, init}.  */
+'use strict';
+const YT_IDS = {}; // e.g. {'rss-3min':'VIDEO_ID'}  – add approved YouTube IDs here (no API key needed for embeds)
+const docById = id => DOCS.find(d => d.id === id);
+const docHref = d => '#' + d.url.replace(/#.*$/, m => m);
+const RINGS = [
+  ['Individual', 'Character, discipline and a sense of responsibility begin with the person.'],
+  ['Family', 'The first school of values: care, duty and shared meals.'],
+  ['Society', 'Neighbours, workplaces and communities share responsibility for one another.'],
+  ['Nation', 'The wider community people belong to. RSS describes it in cultural terms; others read it differently.']
+];
+function ringsSvg(dark) {
+  const R = [70, 120, 170, 220];
+  const circles = [3, 2, 1, 0].map(i => `<circle class="ring${i === 0 ? ' on' : ''}" data-act="ring" data-i="${i}" tabindex="0" role="button" aria-label="${RINGS[i][0]}" cx="260" cy="260" r="${R[i]}" fill="rgba(255,255,255,${.03 + i * .01})" stroke="rgba(255,255,255,.4)" stroke-width="1.5"/>`).join('');
+  const labels = RINGS.map((r, i) => `<text x="260" y="${i === 0 ? 266 : 260 - R[i] + 30}" text-anchor="middle">${r[0]}</text>`).join('');
+  return `<svg class="rings" viewBox="0 0 520 520" role="group" aria-label="Interactive diagram: individual, family, society, nation"><g class="spin"><circle cx="260" cy="260" r="247" fill="none" stroke="rgba(227,194,122,.45)" stroke-dasharray="2 12" stroke-width="2"/></g>${circles}${labels}</svg><p class="ring-note" id="ring-note" aria-live="polite">${RINGS[0][1]}</p>`;
+}
+const crumbs = (...x) => x;
+const qaShort = q => strip(q.pos);
+
+/* ---------- HOME ---------- */
+function pgHome() {
+  const phil = PHIL.slice(1).map(p => card({href:'/philosophy/' + p.id, title:p.short, text:strip(p.l1).split('. ')[0] + '.', icon:p.icon})).join('');
+  const stories = STORIES.map(s => card({href:'/contributions/story/' + s.id, art:s.id, title:s.title, text:'Five-part story: challenge, response, people, outcome, evidence.', meta:`<span class="badge">${THEMES.find(t => t.id === s.theme).title}</span><span class="badge warn">Awaiting content</span>`})).join('');
+  const html = `
+  <section class="hero"><div class="wrap">
+    <div>
+      <span class="kicker">A global platform for understanding RSS</span>
+      <h1>${tr('Understand the ideas.')} ${tr('Discover the work.')} ${tr('Connect with the people.')}</h1>
+      <p class="lead">Its philosophy, its people, its social contributions and its role in contemporary society, with the sources to judge for yourself.${tag('pdf', '§1.0, §3.3')}</p>
+      <div class="entry">
+        <a href="#/philosophy"><b>Explore the Philosophy</b><span>Ideas, values and worldview</span></a>
+        <a href="#/contributions"><b>Discover Contributions</b><span>Service by human need</span></a>
+        <a href="#/events/watch"><b>Watch & Listen</b><span>Short films, speeches, podcasts</span></a>
+      </div>
+      <div class="row" style="margin-top:1.4rem"><button class="btn brass" data-act="assistant" data-q="What is RSS?">${ic('spark')} Ask “What is RSS?”</button><a class="btn ghost" style="color:#fff;border-color:rgba(255,255,255,.35)" href="#/rss-explained">RSS explained</a></div>
+    </div>
+    <div>${ringsSvg()}</div>
+  </div></section>
+
+  <section class="sec" id="video"><div class="wrap split">
+    <div>${head('RSS in 3 minutes', 'What it is, why it exists and what it does', '', tag('pdf', '§3.3 #2'))}
+      <p>A short introduction for people who are meeting RSS for the first time. Every video on this site will carry subtitles, a summary and a transcript.</p>
+      <ul><li>What RSS is</li><li>Why it was founded</li><li>What its volunteers do today</li></ul>
+      <button class="btn" data-act="video" data-id="rss-3min">${ic('play')} Open the video player</button>
+    </div>
+    <div class="card hov"><div class="art" style="height:260px">${art('rss-hero', 'rings')}<button class="play" data-act="video" data-id="rss-3min" aria-label="Play RSS in 3 minutes"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button><span class="dur">2–3 min · placeholder</span></div></div>
+  </div></section>
+
+  <section class="sec alt"><div class="wrap">
+    ${head('The philosophy behind the work', 'Six ideas, explained through everyday examples', 'Each idea has three layers: in simple words, in everyday life, and in deeper thought.', tag('pdf', '§3.1, §3.3 #3'))}
+    <div class="grid g3">${phil}</div>
+    <p style="margin-top:1.5rem">${btn('/philosophy', 'See all seven topics', 'ghost')}</p>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    ${head('Service that makes a difference', 'Documented stories from different parts of India', 'Each story follows the same five parts so that claims can be checked against evidence.', tag('pdf', '§3.2, §3.3 #4'))}
+    <div class="grid g3">${stories}</div>
+    <p style="margin-top:1.5rem">${btn('/contributions', 'Explore contributions by human need', 'ghost')}</p>
+  </div></section>
+
+  <section class="sec dark"><div class="wrap">
+    ${head('RSS around the world', 'Community activities, diaspora engagement and international dialogue', '', tag('pdf', '§3.3 #5'))}
+    <div class="grid g3">
+      ${card({href:'/in-action/world', icon:'users', title:'Community activities', text:'Local gatherings and volunteer programmes outside India (details to be supplied).'})}
+      ${card({href:'/in-action/world', icon:'globe', title:'Diaspora engagement', text:'Cultural programmes and community connections for people of Indian heritage.'})}
+      ${card({href:'/events/universal-oneness', icon:'chat', title:'International dialogue', text:'The Universal Oneness Celebration, New York, 29 August 2026.'})}
+    </div>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    ${head('Ideas and conversations', 'Selected speeches, interviews, podcasts and discussions', '', tag('pdf', '§3.3 #6'))}
+    <div class="grid g3">${['uoc-highlights', 'pod-trust', 'speech-1'].map(id => videoCard(VIDEOS.find(v => v.id === id))).join('')}</div>
+  </div></section>
+
+  <section class="sec alt"><div class="wrap split" style="align-items:start">
+    <div>${head('What people ask about RSS', 'Direct answers to common and difficult questions', 'Each answer gives the question in its fairest form, RSS’s own stated position with a source, context, evidence and differing interpretations.', tag('pdf', '§3.3 #7'))}
+      ${btn('/questions', 'Read all eight questions', '', 'arrow')}</div>
+    <div>${QA.slice(0, 4).map(q => `<details class="acc"><summary>${q.q}</summary><div class="in"><p>${T(q.pos)}</p>${badgeDraft()} ${btn('/questions/' + q.id, 'Full answer', 'sm ghost')}</div></details>`).join('')}</div>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    ${head('Connect with RSS Friends', 'Attend an event, ask a question, invite a speaker or explore a collaboration', '', tag('pdf', '§3.3 #8'))}
+    <div class="grid g4">
+      ${card({href:'/get-involved/events', icon:'cal', title:'Attend an event', text:'Find an event near you.'})}
+      ${card({href:'/get-involved/ask', icon:'chat', title:'Ask a question', text:'Send us your question about RSS.'})}
+      ${card({href:'/get-involved/invite', icon:'mic', title:'Invite a speaker', text:'Request an RSS speaker for your event.'})}
+      ${card({href:'/get-involved/contact', icon:'users', title:'Explore a collaboration', text:'Partnerships, research and media.'})}
+    </div>
+  </div></section>`;
+  return {title:'Home', crumbs:[], html, docId:'page:home', init(){ ringSelect(0); }};
+}
+function ringSelect(i) {
+  $$('.rings .ring').forEach(r => r.classList.toggle('on', +r.dataset.i === i));
+  const n = $('#ring-note'); if (n) n.textContent = RINGS[i][1];
+}
+
+/* ---------- PHILOSOPHY ---------- */
+function pageHeader(title, lead, extra) { return `<div class="page-head"><div class="wrap">${extra || ''}<h1>${title}</h1><p class="lead">${lead || ''}</p></div></div>`; }
+function pgPhilosophy() {
+  const html = `${pageHeader('Philosophy: understanding the ideas behind RSS', 'Ideas, values and worldview, explained in simple language with examples from everyday life.' + tag('pdf', '§3.1'))}
+  <section class="sec"><div class="wrap">
+    ${head('Seven topics', 'Choose an idea to begin', 'Each topic has three layers, so a casual visitor and a serious researcher can both find what they need.')}
+    <div class="grid g3">${PHIL.map(p => card({href:'/philosophy/' + p.id, icon:p.icon, title:p.short, text:p.title, meta:(p.sensitive ? '<span class="badge warn">Sensitive: primary sources required</span>' : '') + badgeDraft()})).join('')}</div>
+  </div></section>
+  <section class="sec alt"><div class="wrap">
+    ${head('How each topic is built', 'Three layers of depth', '', tag('pdf', '§3.1'))}
+    <div class="grid g3">
+      <div class="card pad"><div class="ico">${ic('spark')}</div><h3>Layer 1: In simple words</h3><p>A short explanation that anyone can understand in 60 seconds.</p></div>
+      <div class="card pad"><div class="ico">${ic('users')}</div><h3>Layer 2: In everyday life</h3><p>A story or example showing how the idea works in a family, workplace or community.</p></div>
+      <div class="card pad"><div class="ico">${ic('book')}</div><h3>Layer 3: In deeper thought</h3><p>A longer article, original speech, historical reference or academic discussion.</p></div>
+    </div>
+    <p style="margin-top:1.5rem">New to these words? ${btn('/glossary', 'Open the glossary', 'ghost sm')} Unfamiliar terms are underlined with a dotted line: select one for a quick explanation.</p>
+  </div></section>`;
+  return {title:'Philosophy', crumbs:[['Philosophy']], html, docId:'page:home'};
+}
+function pgPhilTopic(id) {
+  const i = PHIL.findIndex(p => p.id === id); if (i < 0) return pgNotFound();
+  const p = PHIL[i], prev = PHIL[i - 1], next = PHIL[i + 1], rel = relatedDocs('phil:' + p.id, 4);
+  const vids = VIDEOS.filter(v => v.rel.includes('phil:' + p.id)).slice(0, 2);
+  const html = `${pageHeader(p.title, 'Three layers: in simple words, in everyday life, in deeper thought.', `<div class="draftbar">${badgeDraft()}${p.sensitive ? '<span class="badge warn">Sensitive topic: primary sources required before publication</span>' : ''}</div>`)}
+  <section class="sec"><div class="wrap split" style="align-items:start">
+    <div>
+      ${tabsHtml('layer', [['1', 'In simple words'], ['2', 'In everyday life'], ['3', 'In deeper thought']], '1')}
+      ${panel('layer', '1', '1', `<h2>In simple words${tag('pdf', '§3.1')}</h2><p style="font-size:1.12rem">${T(p.l1)}</p><p class="muted small">About 60 seconds to read.</p>`)}
+      ${panel('layer', '2', '1', `<h2>In everyday life</h2><p style="font-size:1.12rem">${T(p.l2)}</p><div class="ph nolabel"><b>Illustrative example.</b> Replace with a documented real-life story and a source.</div>`)}
+      ${panel('layer', '3', '1', `<h2>In deeper thought</h2><p>${T(p.l3)}</p><ul>${p.refs.map(r => `<li>${r} <span class="badge">Link pending</span></li>`).join('')}</ul>${ph('Original speech, historical reference or academic article to be attached, with citation and a short abstract.')}`)}
+      ${p.diagram ? `<div class="sec" style="padding:2rem 0 0"><h3>Explore the four circles${tag('der', 'D02')}</h3><div style="background:linear-gradient(135deg,var(--hero-a),var(--hero-b));border-radius:var(--r-lg);padding:1.2rem">${ringsSvg()}</div></div>` : ''}
+      ${vids.length ? `<h3 style="margin-top:2rem">Watch</h3><div class="grid g2">${vids.map(videoCard).join('')}</div>` : ''}
+      <div class="row" style="margin-top:2rem;justify-content:space-between">
+        ${prev ? btn('/philosophy/' + prev.id, '← ' + prev.short, 'ghost sm') : '<span></span>'}${next ? btn('/philosophy/' + next.id, next.short + ' →', 'ghost sm') : ''}
+      </div>
+    </div>
+    <aside>
+      <div class="card pad"><h3>Ask about this topic</h3><p>Use the assistant to explain this page, define terms or find related content.</p><button class="btn sm" data-act="assistant" data-q="Explain this page">${ic('spark')} Explain this page</button></div>
+      <div class="card pad" style="margin-top:1rem"><h3>Related</h3><ul style="padding-left:1.1rem;margin:.3rem 0 0">${rel.map(r => `<li><a href="${docHref(r.doc)}">${esc(r.doc.title)}</a></li>`).join('')}</ul></div>
+      <div class="card pad" style="margin-top:1rem"><h3>Questions people ask</h3><p>Some topics raise difficult questions. Read RSS’s stated position alongside differing interpretations.</p>${btn('/questions', 'Questions & Dialogue', 'ghost sm')}</div>
+    </aside>
+  </div></section>`;
+  return {title:p.short, crumbs:[['Philosophy', '/philosophy'], [p.short]], html, docId:'phil:' + p.id, init(){ if (p.diagram) ringSelect(0); }};
+}
+
+/* ---------- CONTRIBUTIONS ---------- */
+function storyStepper() { return `<div class="stepper">${STORY_PARTS.map(s => `<div><h4>${s[0]}</h4><p style="margin:0">${s[1]}</p></div>`).join('')}</div>`; }
+function pgContributions(sub) {
+  const tab = sub === 'stories' ? 'stories' : sub === 'directory' ? 'directory' : 'need';
+  const themeId = THEMES.find(t => t.id === sub) ? sub : THEMES[0].id;
+  const themePanels = THEMES.map(t => panel('theme', t.id, themeId, `<div class="detail"><div class="ico">${ic(t.icon)}</div><h3>${t.title}</h3><p><b>What visitors should discover:</b> ${t.see}${tag('pdf', '§3.2')}</p>
+    <p class="muted small"><b>Indicative initiative types</b> (${DRAFT}): ${t.indicative.join(' · ')}</p>
+    ${ph('Featured initiatives for this theme to be selected, each with a five-part impact story and evidence.')}
+    <div class="row" style="margin-top:1rem">${STORIES.filter(s => s.theme === t.id).map(s => btn('/contributions/story/' + s.id, 'Read the story slot', 'sm ghost')).join('')}<button class="btn sm ghost" data-act="assistant" data-q="What does RSS do for ${t.title.toLowerCase()}?">${ic('spark')} Ask about ${t.title.toLowerCase()}</button></div></div>`)).join('');
+  const html = `${pageHeader('Contributions: show the work, not just the claims', 'What RSS volunteers actually do, organised by the human need being addressed.' + tag('pdf', '§3.2'))}
+  <section class="sec"><div class="wrap">
+    ${tabsHtml('contrib', [['need', 'By human need'], ['stories', 'Impact stories'], ['directory', 'Initiative directory']], tab)}
+    ${panel('contrib', 'need', tab, `
+      <div class="grid g4" role="tablist" aria-label="Human needs">${THEMES.map(t => `<button class="card pad sel" role="tab" aria-selected="${t.id === themeId}" data-act="tab" data-group="theme" data-tab="${t.id}" style="text-align:left;cursor:pointer;font:inherit;color:inherit"><div class="ico">${ic(t.icon)}</div><h3 style="margin:0;font-size:1.05rem">${t.title}</h3></button>`).join('')}</div>
+      <div style="margin-top:1.2rem">${themePanels}</div>
+      <h3 style="margin-top:2.5rem">Every featured initiative follows one story format${tag('pdf', '§3.2')}</h3>${storyStepper()}
+      <p class="muted">This is more persuasive than simply stating that RSS has contributed to society. A story about a village, a student, a family or a disaster-affected community can help a person understand the philosophy better than a long institutional description.</p>`)}
+    ${panel('contrib', 'stories', tab, `<div class="grid g3">${STORIES.map(s => card({href:'/contributions/story/' + s.id, art:s.id, title:s.title, text:s.place, meta:`<span class="badge">${THEMES.find(t => t.id === s.theme).title}</span><span class="badge warn">Awaiting content</span>`})).join('')}</div>${ph('Only the most appealing initiatives are shown here; visitors are then directed to partner sites such as Seva Bharati or SevaGaatha. Leadership selects the initiatives.')}`)}
+    ${panel('contrib', 'directory', tab, `<div data-filterable id="dir">
+      <div class="row" style="margin-bottom:1rem"><input class="sinput" style="max-width:340px" data-fq placeholder="Search initiatives and organisations" aria-label="Search initiatives"><button class="chip" data-act="fchip" data-attr="theme" data-value="all" aria-pressed="true">All needs</button>${THEMES.map(t => `<button class="chip" data-act="fchip" data-attr="theme" data-value="${t.id}" aria-pressed="false">${t.title}</button>`).join('')}</div>
+      <div class="grid g3">${ORGS.map(o => `<div class="card pad" data-item data-theme="${o.theme}" data-text="${esc(o.name + ' ' + o.note)}"><h3>${o.name}</h3><p>${o.note}</p><div class="meta"><span class="badge ok">${THEMES.find(t => t.id === o.theme).title}</span>${o.src === 'pdf' ? '<span class="badge ok">Named in PDF</span>' : badgeDraft()}<span class="badge">External link pending approval</span></div></div>`).join('')}</div>
+      <p data-empty hidden class="muted">No initiatives match. Try another search or need.</p></div>
+      <p class="muted small" style="margin-top:1rem">${tag('pdf', '§6.0')} Searchable database of service initiatives. The records above are a starting list for leadership to confirm; the PDF names only Seva Bharati and SevaGaatha.</p>`)}
+  </div></section>`;
+  return {title:'Contributions', crumbs:[['Contributions']], html, docId:'page:contrib'};
+}
+function pgStory(id) {
+  const s = STORIES.find(x => x.id === id); if (!s) return pgNotFound();
+  const th = THEMES.find(t => t.id === s.theme);
+  const html = `${pageHeader(s.title, `${th.title} · ${s.place}`, `<div class="draftbar"><span class="badge warn">Template slot: awaiting a documented initiative</span></div>`)}
+  <section class="sec"><div class="wrap split" style="align-items:start"><div>
+    <div class="card"><div class="art" style="height:200px">${art(s.id)}</div></div>
+    <div class="stepper" style="margin-top:2rem">${STORY_PARTS.map(p => `<div><h4>${p[0]}${tag('pdf', '§3.2')}</h4><p class="muted" style="margin-bottom:.4rem">${p[1]}</p>${ph(p[0] === 'The outcome' ? 'Measurable change, with an explanation of how it was measured. No figures have been invented in this prototype.' : p[0] === 'The evidence' ? 'Attach one or more: report, photographs, partner testimony, independent verification. Permissions and attribution required.' : 'To be supplied by the programme partner.')}</div>`).join('')}</div>
+  </div><aside>
+    <div class="card pad"><h3>Evidence checklist</h3><div class="row"><span class="chip">Report</span><span class="chip">Photographs</span><span class="chip">Partner testimony</span><span class="chip">Independent verification</span></div><p class="small muted" style="margin-top:.6rem">Photographs and testimonials need permission and attribution.</p></div>
+    <div class="card pad" style="margin-top:1rem"><h3>More on ${th.title.toLowerCase()}</h3>${btn('/contributions/' + th.id, th.title, 'ghost sm')}</div>
+    <div class="card pad" style="margin-top:1rem"><h3>Go further</h3><p>Partner sites such as Seva Bharati or SevaGaatha offer more stories (external links pending approval).</p></div>
+  </aside></div></section>`;
+  return {title:s.title, crumbs:[['Contributions', '/contributions'], ['Stories', '/contributions/stories'], [s.title]], html, docId:'story:' + s.id};
+}
+
+/* ---------- RSS IN ACTION ---------- */
+function eventList(region) {
+  const regions = ['All', ...new Set(EVENTS.map(e => e.region))];
+  return `<div data-filterable id="evl"><div class="row" style="margin-bottom:1rem">${regions.map((r, i) => `<button class="chip" data-act="fchip" data-attr="region" data-value="${r === 'All' ? 'all' : r}" aria-pressed="${(region ? r === region : i === 0)}">${r}</button>`).join('')}</div>
+  <div class="grid g3">${EVENTS.map(e => `<div class="card pad" data-item data-region="${e.region}" data-text="${esc(e.title + e.place)}"><h3>${e.title}</h3><p>${e.place} · ${e.date}</p><div class="meta"><span class="badge ${e.real ? 'ok' : ''}">${e.real ? 'From the PDF' : 'Sample data'}</span><span class="badge">${e.region}</span>${e.real ? btn(e.url, 'Open event page', 'sm') : ''}</div></div>`).join('')}</div><p data-empty hidden class="muted">No events in this region yet.</p></div>`;
+}
+function pgAction(tab) {
+  tab = ['people', 'programmes', 'stories', 'world'].includes(tab) ? tab : 'people';
+  const html = `${pageHeader('RSS in Action: people, programmes and stories', 'Who takes part, what they do, and where it happens.' + tag('pdf', '§3.0 #3'))}
+  <section class="sec"><div class="wrap">${tabsHtml('act', [['people', 'People'], ['programmes', 'Programmes'], ['stories', 'Stories'], ['world', 'RSS around the world']], tab)}
+  ${panel('act', 'people', tab, `<p>Profiles of volunteers, organisers and the people they serve, published with permission and attribution. The PDF does not name individuals, so these are templates.</p><div class="grid g3">${[1, 2, 3].map(n => `<div class="card pad"><div class="ico">${ic('users')}</div><h3>Profile ${n} (to be confirmed)</h3>${ph('Name, role, region and a short first-person account. Consent and attribution on file.')}</div>`).join('')}</div>`)}
+  ${panel('act', 'programmes', tab, `<div class="grid g3">
+    ${card({href:'/rss-explained/shakha', icon:'users', title:'The Shakha', text:'The regular local gathering for activities, training and community building.', meta:badgeDraft()})}
+    ${THEMES.slice(0, 5).map(t => card({href:'/contributions/' + t.id, icon:t.icon, title:t.title, text:t.see})).join('')}</div>`)}
+  ${panel('act', 'stories', tab, `<div class="grid g3">${STORIES.map(s => card({href:'/contributions/story/' + s.id, art:s.id, title:s.title, text:s.place})).join('')}</div>`)}
+  ${panel('act', 'world', tab, `<p>Community activities, diaspora engagement and international dialogue. The directory below uses sample data except for the Universal Oneness Celebration, which is described in the PDF.</p>${eventList()}<p style="margin-top:1rem">${btn('/get-involved/events', 'Open the full event directory', 'ghost sm')}</p>`)}
+  </div></section>`;
+  return {title:'RSS in Action', crumbs:[['RSS in Action']], html};
+}
+
+/* ---------- EVENTS & IDEAS ---------- */
+function mediaLibrary() {
+  return `<div data-filterable id="media"><div class="row" style="margin-bottom:1rem"><input class="sinput" style="max-width:320px" data-fq placeholder="Search media coverage" aria-label="Search media coverage">${['all', 'Supportive', 'Neutral', 'Critical'].map((p, i) => `<button class="chip" data-act="fchip" data-attr="persp" data-value="${p}" aria-pressed="${i === 0}">${p === 'all' ? 'All perspectives' : p}</button>`).join('')}</div>
+  <div class="grid g2">${MEDIA.map(m => `<div class="card pad" data-item data-persp="${m.persp}" data-text="${esc(m.title + m.outlet + m.note)}"><h3>${m.title}</h3><p class="muted small">${m.outlet} · ${m.type}</p><p>${m.note}</p><div class="meta"><span class="badge ${m.persp === 'Critical' ? 'warn' : m.persp === 'Neutral' ? '' : 'ok'}">${m.persp}</span><span class="badge">Sample entry</span></div></div>`).join('')}</div><p data-empty hidden class="muted">No coverage matches.</p></div>
+  <p class="small muted" style="margin-top:1rem">${tag('pdf', '§2.0 #3')} Searchable media library with context and source diversity. Perspective labels demonstrate the principle; the inclusion policy is a leadership decision.</p>`;
+}
+function pgEvents(tab, params) {
+  tab = ['watch', 'listen', 'explore', 'discuss', 'media'].includes(tab) ? tab : 'watch';
+  const topics = [...new Set(VIDEOS.filter(v => v.kind === 'watch').map(v => v.topic))];
+  const html = `${pageHeader('Events & Ideas: speeches, dialogue and happenings', 'Watch, listen, explore and discuss.' + tag('pdf', '§3.4'))}
+  <section class="sec"><div class="wrap">
+    <div class="card pad" style="flex-direction:row;gap:1.2rem;align-items:center;flex-wrap:wrap;margin-bottom:2rem"><div style="flex:1;min-width:240px"><h3>Universal Oneness Celebration · New York · 29 August 2026</h3><p>A gathering around unity, dialogue and shared human values, now a permanent resource.</p></div>${btn('/events/universal-oneness', 'Open the event page', '', 'arrow')}</div>
+    ${tabsHtml('ev', [['watch', 'Watch'], ['listen', 'Listen'], ['explore', 'Explore'], ['discuss', 'Discuss'], ['media', 'Media library']], tab)}
+    ${panel('ev', 'watch', tab, `<div data-filterable id="vg"><div class="row" style="margin-bottom:1rem"><input class="sinput" style="max-width:300px" data-fq placeholder="Search videos by subject" aria-label="Search videos">${['all', ...topics].map((t, i) => `<button class="chip" data-act="fchip" data-attr="topic" data-value="${t}" aria-pressed="${i === 0}">${t === 'all' ? 'All topics' : t}</button>`).join('')}</div>
+      <div class="grid g3">${VIDEOS.filter(v => v.kind === 'watch').map(v => `<div data-item data-topic="${v.topic}" data-text="${esc(v.title + ' ' + v.desc + ' ' + v.fmt)}" style="display:contents">${videoCard(v).replace('class="card hov"', 'class="card hov" data-item-inner')}</div>`).join('')}</div><p data-empty hidden class="muted">No videos match.</p></div>
+      <div class="card pad" style="margin-top:2rem"><h3>Test the embed${tag('brief', '§6')}</h3><p>Videos above are placeholders because no approved URLs were supplied. To see a real embed, paste any public YouTube link. This needs an internet connection; the rest of the prototype works offline.</p>
+        <div class="row"><input id="te-url" class="sinput" style="flex:1;min-width:240px" placeholder="https://www.youtube.com/watch?v=…" aria-label="YouTube link"><button class="btn" data-act="testembed">${ic('play')} Play here</button></div></div>`)}
+    ${panel('ev', 'listen', tab, `<p>Audio versions of speeches, conversations and podcasts. Each has a summary, key ideas with timestamps, full transcript, subtitles, downloadable audio and related topics.${tag('pdf', '§3.4')}</p><div class="grid g2">${VIDEOS.filter(v => v.kind === 'listen').map(videoCard).join('')}</div>`)}
+    ${panel('ev', 'explore', tab, `<div class="grid g3">
+      ${card({href:'/rss-explained/timeline', icon:'cal', title:'Interactive timeline', text:'From 1925 to the Universal Oneness Celebration.'})}
+      ${card({href:'/rss-explained/structure', icon:'compass', title:'How the Sangh is organised', text:'An interactive structure diagram.'})}
+      ${card({href:'/rss-explained/shakha', icon:'users', title:'What happens at a Shakha', text:'A five-step process flow.'})}
+      ${card({href:'/philosophy/individual-nation', icon:'globe', title:'Four circles', text:'Individual, family, society, nation.'})}
+      ${card({href:'/glossary', icon:'book', title:'Glossary', text:'Explainers for Indian concepts.'})}
+      ${card({href:'/get-involved/events', icon:'cal', title:'Events map', text:'Find events by region.'})}</div>`)}
+    ${panel('ev', 'discuss', tab, `<div class="grid g3">
+      ${card({href:'/questions', icon:'chat', title:'Questions & Dialogue', text:'Difficult questions with sources and differing views.'})}
+      ${card({href:'/get-involved/ask', icon:'mail', title:'Ask a question', text:'Submit a question for the Q&A channel.'})}
+      <div class="card pad"><div class="ico">${ic('mic')}</div><h3>Monthly global conversation</h3><p>Marked “??” in the PDF; shown here for leadership to decide.</p><div class="meta"><span class="badge warn">Decision needed</span></div></div></div>`)}
+    ${panel('ev', 'media', tab, mediaLibrary())}
+  </div></section>`;
+  return {title:'Events & Ideas', crumbs:[['Events & Ideas']], html, init(){ const v = params && params.get('v'); if (v) openVideo(v); }};
+}
+
+function pgUoc(tab) {
+  tab = ['overview', 'video', 'speeches', 'ideas', 'interviews', 'coverage', 'reflections', 'followup'].includes(tab) ? tab : 'overview';
+  const items = [['overview', 'Overview'], ['video', 'Full video'], ['speeches', 'Speeches & transcripts'], ['ideas', 'Summary & key ideas'], ['interviews', 'Interviews'], ['coverage', 'Media coverage'], ['reflections', 'Reflections'], ['followup', 'Follow-up']];
+  const follow = [['What does universal oneness mean in practical terms?', 'phil:mutuality-oneness'], ['How can communities build trust across differences?', 'phil:mutuality-oneness'], ['What can Indian civilisational ideas contribute to global conversations?', 'phil:modern-world'], ['What were the questions and reactions from international participants?', 'qa:india-world']];
+  const html = `<div class="hero"><div class="wrap" style="grid-template-columns:1fr"><div>
+    <div class="draftbar" style="color:#bfe4df"><span class="badge ok">Permanent event page</span>${tag('pdf', '§4.0')}</div>
+    <h1>Universal Oneness Celebration</h1><p class="lead" style="font-size:1.4rem;font-family:var(--serif)">New York · 29 August 2026</p><p class="lead">A gathering around unity, dialogue and shared human values.</p></div></div></div>
+  <section class="sec"><div class="wrap">${tabsHtml('uoc', items, tab)}
+    ${panel('uoc', 'overview', tab, `<div class="split" style="align-items:start"><div><h2>Turning one event into a long-term educational resource</h2><p>Rather than leaving the event as a collection of media links, this page gathers its recordings, speeches, ideas and follow-up in one place.</p><ul>${['Full event video', 'Key speeches and transcripts', 'Five-minute event summary', 'Key ideas and quotations', 'Interviews with participants', 'Media coverage from multiple perspectives', 'Questions and reflections from attendees'].map(x => `<li>${x}</li>`).join('')}</ul></div>
+      <div>${videoCard(VIDEOS.find(v => v.id === 'uoc-highlights'))}</div></div>`)}
+    ${panel('uoc', 'video', tab, `<div class="grid g2">${['uoc-full', 'uoc-highlights'].map(id => videoCard(VIDEOS.find(v => v.id === id))).join('')}</div>`)}
+    ${panel('uoc', 'speeches', tab, `<p>Each long speech will carry a summary, key ideas with timestamps, full transcript, subtitles, downloadable audio and links to related topics.</p>${[1, 2, 3].map(n => `<details class="acc"><summary>Speech ${n} (speaker and title to be confirmed)</summary><div class="in">${ph('Summary · key ideas with timestamps · transcript · subtitles · audio download · related topics')}</div></details>`).join('')}`)}
+    ${panel('uoc', 'ideas', tab, `<h3>Five-minute summary</h3>${ph('Approved summary text or video to be supplied.')}<h3 style="margin-top:1.5rem">Key ideas and quotations</h3>${ph('Quotations must be verbatim from the recorded speeches, with speaker, timestamp and link. None have been invented in this prototype.')}`)}
+    ${panel('uoc', 'interviews', tab, `<div class="grid g2">${videoCard(VIDEOS.find(v => v.id === 'interview-1'))}</div>`)}
+    ${panel('uoc', 'coverage', tab, mediaLibrary())}
+    ${panel('uoc', 'reflections', tab, `<p>Questions and reflections from attendees, published with permission.</p>${[1, 2].map(n => `<div class="card pad" style="margin-bottom:.8rem"><h4>Attendee reflection ${n}</h4>${ph('Attributed with consent.')}</div>`).join('')}`)}
+    ${panel('uoc', 'followup', tab, `<p>The event leads to follow-up content that keeps it useful over time.</p><div class="grid g2">${follow.map(f => `<a class="card pad" href="${docHref(docById(f[1]))}"><h3>${f[0]}</h3><p>Read the related page</p></a>`).join('')}</div>`)}
+  </div></section>`;
+  return {title:'Universal Oneness Celebration', crumbs:[['Events & Ideas', '/events'], ['Universal Oneness Celebration']], html, docId:'evt:uoc'};
+}
+
+/* ---------- QUESTIONS & DIALOGUE ---------- */
+function pgQuestions(id) {
+  const topics = ['all', ...new Set(QA.map(q => q.topic))];
+  const parts = q => [['The question in its strongest and fairest form', q.fair], ['RSS’s own stated position', q.pos + ` <span class="badge">Source: ${q.src_pos}</span>`], ['Historical or factual context', q.ctx], ['Relevant evidence and examples', q.ev], ['Differing interpretations', q.diff]];
+  const html = `${pageHeader('Questions & Dialogue', 'The website should not avoid difficult questions. It answers them clearly and respectfully. The goal is not to make every visitor agree, but to make every visitor better informed.' + tag('pdf', '§3.6'))}
+  <section class="sec"><div class="wrap split" style="align-items:start"><div id="qa" data-filterable>
+    <div class="row" style="margin-bottom:1rem"><input class="sinput" style="max-width:280px" data-fq placeholder="Search questions" aria-label="Search questions">${topics.map((t, i) => `<button class="chip" data-act="fchip" data-attr="topic" data-value="${t}" aria-pressed="${i === 0}">${t === 'all' ? 'All topics' : t}</button>`).join('')}</div>
+    ${QA.map(q => `<details class="acc" id="q-${q.id}" data-item data-topic="${q.topic}" data-text="${esc(q.q + q.pos)}"${q.id === id ? ' open' : ''}><summary>${q.q}</summary><div class="in">
+      ${parts(q).map((p, i) => `<div class="qa-part${i === 4 ? ' diff' : ''}"><h4>${i + 1}. ${p[0]}${i === 0 ? tag('pdf', '§3.6') : ''}</h4><p style="margin:0">${T(p[1])}</p></div>`).join('')}
+      <div class="row" style="margin-top:.8rem">${badgeDraft()}<span class="badge warn">Quote the position from a primary source before publishing</span><button class="btn sm ghost" data-act="assistant" data-q="${esc(q.q)}">${ic('spark')} Ask the assistant</button></div></div></details>`).join('')}
+    <p data-empty hidden class="muted">No questions match. <a href="#/get-involved/ask">Ask your own</a>.</p>
+  </div>
+  <aside><div class="card pad"><h3>Not answered here?</h3><p>Send us your question. Selected questions are answered publicly with sources.</p>${btn('/get-involved/ask', 'Ask a question', '', 'arrow')}</div>
+  <div class="card pad" style="margin-top:1rem"><h3>How answers are written</h3><ol style="padding-left:1.1rem;margin:0"><li>Strongest, fairest form of the question</li><li>RSS’s stated position with source</li><li>Historical or factual context</li><li>Evidence and examples</li><li>Differing interpretations</li></ol></div></aside></div></section>`;
+  return {title:'Questions & Dialogue', crumbs:[['Questions & Dialogue']], html, docId:id ? 'qa:' + id : null, init(){ if (id) { const e = $('#q-' + id); e && e.scrollIntoView({block:'center'}); } }};
+}
+
+/* ---------- GET INVOLVED ---------- */
+const CHANNELS = [['Media', 'Press, interviews, media kits'], ['Research', 'Academic enquiries and sources'], ['Events', 'Attend, host or list an event'], ['Questions', 'Questions about RSS'], ['Partnerships', 'Collaboration and service partners']];
+function pgInvolved(tab, params) {
+  tab = ['events', 'ask', 'invite', 'newsletter', 'contact'].includes(tab) ? tab : 'events';
+  const html = `${pageHeader('Get Involved: connect, attend and collaborate', 'Move from curiosity to a meaningful interaction.' + tag('pdf', '§6.0'))}
+  <section class="sec"><div class="wrap">${tabsHtml('gi', [['events', 'Find an event'], ['ask', 'Ask a question'], ['invite', 'Invite a speaker'], ['newsletter', 'Newsletter'], ['contact', 'Contact']], tab)}
+  ${panel('gi', 'events', tab, `<p>“Find an event near me”. Sample data is labelled; the New York event is from the PDF.</p>${eventList()}`)}
+  ${panel('gi', 'ask', tab, `<div class="split" style="align-items:start"><div><h2>Ask a question about RSS</h2><p>Questions help us decide what to explain next. Selected questions are answered publicly with sources.</p></div><div class="card pad">${formHtml('ask', [{name:'name', label:'Name', req:true, ac:'name'}, {name:'email', label:'Email', type:'email', req:true, ac:'email'}, {name:'topic', label:'Topic', type:'select', options:['Philosophy', 'Contributions', 'History', 'Politics', 'Other'], req:true}, {name:'q', label:'Your question', type:'textarea', req:true, min:10}, {name:'ok', label:'I agree that my question may be published without my name.', type:'check', req:true}], 'Send question')}</div></div>`)}
+  ${panel('gi', 'invite', tab, `<div class="split" style="align-items:start"><div><h2>Invite an RSS speaker</h2><p>Universities, civil-society groups and community organisations can request a speaker. Eligibility and vetting policy is a leadership decision (gap G19).</p></div><div class="card pad">${formHtml('invite', [{name:'org', label:'Organisation', req:true}, {name:'email', label:'Email', type:'email', req:true, ac:'email'}, {name:'date', label:'Preferred date', type:'date'}, {name:'fmt', label:'Format', type:'select', options:['Lecture', 'Panel', 'Community event', 'Online'], req:true}, {name:'msg', label:'Tell us about your audience and topic', type:'textarea', req:true, min:20}], 'Send request')}</div></div>`)}
+  ${panel('gi', 'newsletter', tab, `<div class="split" style="align-items:start"><div><h2>Monthly global newsletter</h2><p>One email a month with new explainers, stories and events. Marked “??” in the PDF; included here for leadership to decide.</p></div><div class="card pad">${formHtml('news', [{name:'email', label:'Email', type:'email', req:true, ac:'email'}, {name:'lang', label:'Language', type:'select', options:['English', 'Hindi (planned)']}, {name:'ok', label:'I agree to receive the newsletter and can unsubscribe at any time.', type:'check', req:true}], 'Subscribe')}</div></div>`)}
+  ${panel('gi', 'contact', tab, `<p>Separate channels reach the right person. The two email addresses on the current site are to be consolidated or assigned (PDF §5.0; gap G10).${tag('pdf', '§2.0, §5.0')}</p>
+    <div class="grid g3" style="margin-bottom:2rem">${CHANNELS.map(c => `<div class="card pad"><h3>${c[0]}</h3><p>${c[1]}</p><div class="meta"><span class="badge">Address pending</span></div></div>`).join('')}</div>
+    <div class="card pad" style="max-width:640px">${formHtml('contact', [{name:'ch', label:'Channel', type:'select', options:CHANNELS.map(c => c[0]), req:true}, {name:'name', label:'Name', req:true, ac:'name'}, {name:'email', label:'Email', type:'email', req:true, ac:'email'}, {name:'msg', label:'Message', type:'textarea', req:true, min:15}], 'Send message')}</div>`)}
+  </div></section>`;
+  return {title:'Get Involved', crumbs:[['Get Involved']], html, docId:'page:involved'};
+}
+
+/* ---------- ABOUT, GLOSSARY, RESOURCES ---------- */
+function pgAbout() {
+  const items = [['Who RSS Friends is', ''], ['Mission and governing structure', ''], ['Relationship with RSS', ''], ['Activities and areas of engagement', ''], ['Funding and organisational arrangements', 'To the extent appropriate and legally required.'], ['Relevant legal registrations and disclosures', ''], ['How the website selects and verifies information', '']];
+  const html = `${pageHeader('About RSS Friends & Disclosures', 'Transparency is a competitive advantage in global communication.' + tag('pdf', '§5.0'))}
+  <section class="sec"><div class="wrap split" style="align-items:start"><div>
+    <div class="card pad" style="border-left:4px solid var(--brass)"><h3>Disclosure</h3><p>According to the current RSS Friends homepage, RSS Friends is a registered foreign agent disseminating information on behalf of RSS. Registration details, dates and filings are to be supplied by legal counsel.</p><div class="meta"><span class="badge warn">Legal review required</span></div></div>
+    <h2 style="margin-top:2.5rem">What this page will explain</h2>
+    ${items.map((x, i) => `<details class="acc"${i === 0 ? ' open' : ''}><summary>${x[0]}</summary><div class="in">${x[1] ? `<p class="muted small">${x[1]}</p>` : ''}${ph('To be completed by RSS Friends. No facts have been assumed in this prototype.')}</div></details>`).join('')}
+    <h2 style="margin-top:2.5rem">Editorial credibility principles${tag('pdf', '§5.0')}</h2>
+    <ul>${['Distinguish official RSS positions from RSS Friends’ own interpretation.', 'Link to original speeches, documents and reports wherever possible.', 'Use measurable impact data and explain how it was collected.', 'Correct factual errors visibly.', 'Include credible external perspectives, including criticism.', 'Use photographs and testimonials with appropriate permission and attribution.'].map(x => `<li>${x}</li>`).join('')}</ul>
+    <h3>Corrections log${tag('der', 'D04')}</h3>${ph('No corrections have been recorded. Each correction will show date, what changed and why.')}
+  </div><aside><div class="card pad"><h3>Contact</h3><p>One address per purpose, replacing the two addresses on the current site.</p>${btn('/get-involved/contact', 'See contact channels', 'ghost sm')}</div>
+  <div class="card pad" style="margin-top:1rem"><h3>Sources</h3><p>Every claim on this site should link to a primary source or be marked as draft.</p>${btn('/blueprint/gaps', 'View content gaps', 'ghost sm')}</div></aside></div></section>`;
+  return {title:'About & Disclosures', crumbs:[['About & Disclosures']], html, docId:'page:about'};
+}
+function pgGlossary(anchor) {
+  const sorted = [...GLOSSARY].sort((a, b) => a.term.localeCompare(b.term));
+  const html = `${pageHeader('Glossary', 'Indian concepts explained without assuming prior knowledge. The PDF recommends 50–100 terms; ' + GLOSSARY.length + ' are shown, 5 from the PDF and the rest drafts.' + tag('pdf', '§3.5'))}
+  <section class="sec"><div class="wrap narrow" data-filterable id="gl"><input class="sinput" data-fq placeholder="Search terms" aria-label="Search glossary" style="margin-bottom:1.5rem">
+  ${sorted.map(g => `<div class="card pad" id="${g.id}" data-item data-text="${esc(g.term + ' ' + g.def)}" style="margin-bottom:.8rem"><h3 style="margin-bottom:.2rem">${g.term}</h3><p>${g.def}</p><div class="meta">${g.src === 'pdf' ? '<span class="badge ok">Definition from PDF</span>' : badgeDraft()}<button class="btn sm ghost" data-act="assistant" data-q="What is ${g.term}?">${ic('spark')} Ask</button></div></div>`).join('')}
+  <p data-empty hidden class="muted">No terms match. Suggest a term through the question form.</p></div></section>`;
+  return {title:'Glossary', crumbs:[['Glossary']], html, docId:'page:glossary', init(){ if (anchor) { const e = $('#' + anchor); if (e) { e.scrollIntoView({block:'center'}); e.style.outline = '2px solid var(--brass)'; } } }};
+}
+function resourceOutline(aud, item) {
+  return `RSS Friends: ${item}
+Audience: ${aud}
+Status: DRAFT OUTLINE (prototype placeholder)
+
+Purpose
+[To be written]
+
+Contents
+1. Introduction to RSS (sourced, neutral)
+2. Philosophy: three layers
+3. Contributions: five-part stories
+4. Questions & Dialogue summary
+5. Sources and further reading
+6. Contact
+
+All content must be verified against primary sources before release.
+`;
+}
+function pgResources() {
+  const html = `${pageHeader('Resource library', 'Useful beyond the website: kits for universities, journalists, diaspora communities and civil society.' + tag('pdf', '§6.0'))}
+  <section class="sec"><div class="wrap grid g2">${RESOURCES.map((r, ri) => `<div class="card pad"><div class="ico">${ic(r.icon)}</div><h3>For ${r.aud.toLowerCase()}</h3>${r.items.map((it, ii) => `<div class="row" style="justify-content:space-between;padding:.45rem 0;border-bottom:1px solid var(--line)"><span>${it}</span><button class="btn sm ghost" data-act="dl" data-r="${ri}" data-i="${ii}" aria-label="Download outline: ${it}">${ic('download')} Outline</button></div>`).join('')}</div>`).join('')}</div>
+  <div class="wrap" style="margin-top:2rem">${ph('Downloads are draft outline templates generated in your browser. Final kits, a “Download a presentation about RSS” file and approved fact sheets are to be supplied.')}</div></section>`;
+  return {title:'Resources', crumbs:[['Resources']], html, docId:'page:resources'};
+}
+
+/* ---------- RSS EXPLAINED ---------- */
+function pgRss(tab) {
+  tab = ['overview', 'timeline', 'structure', 'shakha'].includes(tab) ? tab : 'overview';
+  const html = `${pageHeader('RSS explained', 'In its own terms first: what RSS is, how it is organised and what happens at its local gatherings.' + tag('pdf', '§2.0'), `<div class="draftbar">${badgeDraft()}<span class="small">Drafted from public knowledge; verify before publication (gap G15).</span></div>`)}
+  <section class="sec"><div class="wrap">${tabsHtml('rx', [['overview', 'Overview'], ['timeline', 'Timeline'], ['structure', 'Structure'], ['shakha', 'A Shakha']], tab)}
+  ${panel('rx', 'overview', tab, `<div class="split" style="align-items:start"><div><h2>What is RSS?</h2><p style="font-size:1.12rem">${docById('rss:overview').summary}</p><p>RSS uses terms that may be unfamiliar. Look for dotted underlines: ${T('{{sangh}}')}, ${T('{{shakha}}')}, ${T('{{seva}}')}, ${T('{{dharma}}')}.</p><div class="row">${btn('/philosophy', 'Explore the philosophy', '')}${btn('/rss-explained/structure', 'See how it is organised', 'ghost')}</div></div>
+    <div class="card pad"><h3>At a glance</h3><table class="tbl"><tbody><tr><th>Founded</th><td>1925, Nagpur</td></tr><tr><th>Founder</th><td>K. B. Hedgewar</td></tr><tr><th>Basic unit</th><td>The shakha</td></tr><tr><th>Head</th><td>Sarsanghchalak</td></tr><tr><th>Model</th><td>Volunteers</td></tr></tbody></table></div></div>`)}
+  ${panel('rx', 'timeline', tab, `<div class="tl" role="group" aria-label="Timeline years">${TIMELINE.map((t, i) => `<button data-act="tl" data-i="${i}" aria-pressed="${i === 0}">${t.y}</button>`).join('')}</div><div class="detail" id="tl-d" aria-live="polite"><h3>${TIMELINE[0].y}: ${TIMELINE[0].t}</h3><p>${TIMELINE[0].d}</p></div><p class="muted small" style="margin-top:1rem">The timeline includes difficult episodes as well as achievements, consistent with the PDF’s principle of credible external perspectives.</p>`)}
+  ${panel('rx', 'structure', tab, `<div class="split" style="align-items:start"><div class="struct" role="group" aria-label="Organisational levels">${STRUCT.map((s, i) => `<button data-act="struct" data-i="${i}" aria-pressed="${i === 0}" style="width:${100 - (STRUCT.length - 1 - i) * 7}%"><span>${s.name}</span><small>${s.lvl}</small></button>`).join('')}</div>
+    <div class="detail" id="st-d" aria-live="polite" style="margin-top:0"><h3>${STRUCT[0].name}</h3><p>${T(STRUCT[0].d)}</p></div></div><p class="muted small" style="margin-top:1rem">Select a level to read what it does. Names and roles drafted from public information; verify (gap G15).</p>`)}
+  ${panel('rx', 'shakha', tab, `<h2>What happens at a Shakha</h2><p>A ${T('{{shakha}}')} is a regular local gathering for activities, training and community building. A typical session (draft):</p><div class="flow" style="margin-top:1.6rem">${SHAKHA_FLOW.map(s => `<div><h4>${s[0]}</h4><p class="small" style="margin:0">${T(s[1])}</p></div>`).join('')}</div>`)}
+  </div></section>`;
+  return {title:'RSS explained', crumbs:[['RSS explained']], html, docId:'rss:overview'};
+}
+
+</script>
+<script>
+/* pages2.js – search, blueprint (review pages), video/audio dialog, 404 */
+'use strict';
+function pgNotFound() {
+  return {title:'Page not found', crumbs:[['Not found']], html:`${pageHeader('Page not found', 'That page does not exist in this prototype.')}<section class="sec"><div class="wrap">${btn('/', 'Go to the homepage', '')} ${btn('/search', 'Search the site', 'ghost')} ${btn('/blueprint/sitemap', 'View the sitemap', 'ghost')}</div></section>`};
+}
+
+/* ---------- VIDEO / AUDIO DIALOG ---------- */
+function ytId(url) {
+  const m = String(url).trim().match(/(?:youtu\.be\/|v=|\/embed\/|\/shorts\/)([A-Za-z0-9_-]{11})/);
+  return m ? m[1] : (/^[A-Za-z0-9_-]{11}$/.test(url.trim()) ? url.trim() : null);
+}
+function openVideo(id, override) {
+  const v = VIDEOS.find(x => x.id === id) || {id:'custom', title:'Your YouTube video', desc:'Test embed using a public YouTube link.', len:'', topic:'Test', fmt:'Test embed', moments:[], rel:[], kind:'watch'};
+  const yt = override || YT_IDS[v.id], online = navigator.onLine;
+  const player = yt
+    ? (online ? `<iframe id="yt-frame" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(yt)}?rel=0" title="${esc(v.title)}" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><p class="small" style="margin:.5rem 0 0"><a href="https://www.youtube.com/watch?v=${encodeURIComponent(yt)}" target="_blank" rel="noopener">Video not showing? Watch on YouTube</a></p>` : `<div><b>You are offline</b><p>Live YouTube playback needs an internet connection. Everything else in this prototype works offline.</p></div>`)
+    : `<div><div style="font-size:2.4rem;line-height:1">${v.kind === 'listen' ? '🎧' : '▶'}</div><b>Placeholder player</b><p style="max-width:46ch;margin:.4rem auto 0">No approved YouTube URL has been supplied. Add the video ID to <code>YT_IDS</code> in js/pages.js and it plays here, without leaving the site (internet required).</p></div>`;
+  const rel = (v.rel || []).map(docById).filter(Boolean);
+  const secs = t => { const p = t.split(':').map(Number); return p.length === 3 ? p[0] * 3600 + p[1] * 60 + p[2] : p[0] * 60 + p[1]; };
+  const checklist = [['Short summary', 'Template below'], ['Key ideas and timestamps', 'Sample structure'], ['Full transcript', 'Pending: approved transcript'], ['Subtitles', 'Pending'], ['Downloadable audio', 'Pending'], ['Links to related topics', 'Shown']];
+  const html = `<div class="mh"><div><h2 style="margin:0;font-size:1.4rem">${esc(v.title)}</h2><div class="row" style="margin-top:.4rem"><span class="badge ok">${v.topic}</span><span class="badge">${v.fmt}</span>${v.len ? `<span class="badge">${v.len}</span>` : ''}<span class="badge warn">${yt ? 'Live embed' : 'Placeholder content'}</span></div></div><button class="icon-btn" data-act="closemodal" aria-label="Close dialog">${ic('close')}</button></div>
+  <div class="mb"><div class="player">${player}</div>
+  <div style="margin-top:1rem">${tabsHtml('vm', [['sum', 'Summary'], ['mom', 'Key moments'], ['tr', 'Transcript'], ['rel', 'Related']], 'sum')}
+  ${panel('vm', 'sum', 'sum', `<p>${esc(v.desc)}</p>${ph('Approved short summary to be supplied.')}<h4 style="margin-top:1rem">Every long speech should have${tag('pdf', '§3.4')}</h4><table class="tbl"><tbody>${checklist.map(c => `<tr><td>${c[0]}</td><td><span class="badge">${c[1]}</span></td></tr>`).join('')}</tbody></table>`)}
+  ${panel('vm', 'mom', 'sum', `<p class="muted small">Sample structure; real timestamps come from the approved transcript. ${yt ? 'Select a moment to jump to it.' : ''}</p><ul style="list-style:none;padding:0">${v.moments.map(m => `<li style="padding:.35rem 0;border-bottom:1px solid var(--line)"><b>${m[0]}</b> ${yt && online ? `<button class="btn sm ghost" data-act="seek" data-s="${secs(m[0])}" data-yt="${yt}">${esc(m[1])}</button>` : esc(m[1])}</li>`).join('') || '<li>No moments listed.</li>'}</ul>`)}
+  ${panel('vm', 'tr', 'sum', `${ph('Full approved transcript and subtitles to be supplied.')}<p style="margin-top:1rem"><button class="btn sm ghost" data-act="dltr" data-id="${v.id}">${ic('download')} Download transcript template</button></p>`)}
+  ${panel('vm', 'rel', 'sum', rel.length ? `<ul>${rel.map(d => `<li><a href="${docHref(d)}" data-act="closemodal">${esc(d.title)}</a></li>`).join('')}</ul>` : '<p class="muted">No related items.</p>')}
+  </div></div>`;
+  openModal(html, v.title);
+}
+
+/* ---------- SEARCH ---------- */
+const SEARCH_TYPES = [['all', 'All'], ['page', 'Pages'], ['article', 'Articles & publications'], ['video', 'Videos'], ['glossary', 'Glossary'], ['resource', 'Resources']];
+function renderResults(q, type) {
+  const box = $('#sres'); if (!box) return;
+  if (!q.trim()) { box.innerHTML = `<p class="muted">Try a question in plain words, or choose a suggestion.</p><div class="grid g3">${['What is RSS?', 'What is a Shakha?', 'How does the Sangh function?'].map(s => `<button class="card pad" data-act="sq" data-q="${esc(s)}" style="text-align:left;cursor:pointer;font:inherit;color:inherit"><h3>${s}</h3><p>Natural-language question</p></button>`).join('')}</div>`; return; }
+  let res = searchDocs(q, {limit:30});
+  if (type !== 'all') res = res.filter(r => r.doc.group === type);
+  const ans = composeAnswer(q);
+  const top = res[0];
+  const rel = top ? relatedDocs(top.doc.id, 4) : [];
+  const ai = type === 'all' ? `<div class="aisum"><h3>${ic('spark', 18)} AI summary <span class="badge">Simulated · offline demo</span></h3>${ans.kind === 'none' ? `<p>${ans.html}</p>` : `<div>${ans.html}</div>${ans.sourcesHtml}`}</div>` : '';
+  box.innerHTML = `${ai}<p class="muted small" aria-live="polite">${res.length} result${res.length === 1 ? '' : 's'} for “${esc(q)}”</p>
+  ${res.map(r => { const d = r.doc; return `<div class="result"><div class="ico">${ic({page:'compass', article:'doc', video:'play', glossary:'book', resource:'download'}[d.group] || 'doc')}</div><div><h3><a href="${docHref(d)}">${esc(d.title)}</a></h3><p>${esc(d.summary.length > 200 ? d.summary.slice(0, 197) + '…' : d.summary)}</p><div class="row" style="margin-top:.35rem"><span class="badge">${TYPE_LABEL[d.group]}</span>${d.draft ? '<span class="badge">Draft</span>' : '<span class="badge ok">Approved text</span>'}${d.vid ? `<button class="btn sm ghost" data-act="video" data-id="${d.vid}">${ic('play')} Play</button>` : ''}</div></div></div>`; }).join('') || `<p>No results in this category. Try another category or ask the assistant.</p>`}
+  ${rel.length ? `<h3 style="margin-top:2rem">Related topics</h3><div class="row">${rel.map(r => `<a class="chip" href="${docHref(r.doc)}">${esc(r.doc.title.length > 60 ? r.doc.title.slice(0, 57) + '…' : r.doc.title)}</a>`).join('')}</div>` : ''}`;
+}
+function pgSearch(params) {
+  const q = params.get('q') || '';
+  const html = `${pageHeader('Search', 'Ask in plain words or use keywords. Results include pages, articles, videos and glossary terms.' + tag('brief', '§5'))}
+  <section class="sec"><div class="wrap narrow">
+    <form class="sbox" id="sform" role="search"><label class="vh" for="sq">Search</label><input id="sq" class="sinput" type="search" value="${esc(q)}" placeholder="Search or ask a question, e.g. What is a Shakha?" autocomplete="off" list="sdl"><datalist id="sdl">${SUGGESTIONS.map(s => `<option value="${esc(s)}">`).join('')}</datalist><button class="btn" type="submit">${ic('search')} Search</button></form>
+    <div class="sugg" id="ssug"></div>
+    <div class="row" role="group" aria-label="Result type">${SEARCH_TYPES.map((t, i) => `<button class="chip" data-act="stype" data-t="${t[0]}" aria-pressed="${i === 0}">${t[1]}</button>`).join('')}</div>
+    <div id="sres" style="margin-top:1rem" aria-live="polite"></div>
+  </div></section>`;
+  return {title:'Search', crumbs:[['Search']], html, init(){
+    let type = 'all';
+    const inp = $('#sq'), sug = $('#ssug');
+    const run = () => { renderResults(inp.value, type); sug.innerHTML = suggest(inp.value).map(s => `<button class="chip" data-act="sq" data-q="${esc(s)}">${esc(s)}</button>`).join(''); safeHistory('#/search' + (inp.value ? '?q=' + encodeURIComponent(inp.value) : '')); };
+    let t; inp.addEventListener('input', () => { clearTimeout(t); t = setTimeout(run, 180); });
+    $('#sform').addEventListener('submit', e => { e.preventDefault(); run(); });
+    $$('[data-act=stype]').forEach(b => b.addEventListener('click', () => { type = b.dataset.t; $$('[data-act=stype]').forEach(x => x.setAttribute('aria-pressed', x === b)); run(); }));
+    document.addEventListener('click', e => { const b = e.target.closest('[data-act=sq]'); if (b && inp.isConnected) { inp.value = b.dataset.q; run(); inp.focus(); } });
+    run(); inp.focus();
+  }};
+}
+
+/* ---------- BLUEPRINT ---------- */
+function tree(nodes) {
+  return `<ul class="tree${nodes === SITEMAP ? ' root' : ''}">${nodes.map(n => `<li><a href="#${n[0]}">${n[1]}</a>${n[2] && n[2].length ? tree(n[2]) : ''}</li>`).join('')}</ul>`;
+}
+const ARCH_ROWS = [
+ ['AI assistant', 'Keyword and TF-IDF retrieval over on-page content; answers assembled from stored summaries; citations and “not found” behaviour shown', 'RAG: embeddings, vector index, reranker, LLM with enforced citations and guardrails', 'AI integration'],
+ ['Natural-language search', 'Synonym-aware TF-IDF over a local index', 'Hybrid keyword + semantic search (e.g. OpenSearch or Postgres with pgvector)', 'Backend'],
+ ['YouTube', 'Placeholder player; test-embed tool (needs internet)', 'IFrame API for playback; Data API (server-side key) to sync playlists, thumbnails and captions', 'External integration'],
+ ['Transcript summaries and segments', 'Static placeholder structure', 'Pipeline: captions → chunks → draft summary → human approval → index', 'AI + editorial'],
+ ['Forms', 'Client-side validation; nothing sent', 'API endpoints, spam protection, routing to channel inboxes or CRM, consent log', 'Backend'],
+ ['Newsletter', 'Simulated sign-up', 'Email service provider with double opt-in and unsubscribe', 'External integration'],
+ ['Events and directory', 'Sample data in JS', 'CMS-managed events, geo filter, iCal export, registrations', 'CMS + backend'],
+ ['Languages', 'English with Hindi navigation labels', 'Locale routing, CMS locales, professional translation and native editorial review', 'CMS + process'],
+ ['Content', 'JS data files', 'Headless CMS with draft → reviewed → approved workflow and source registry', 'CMS'],
+ ['Analytics', 'Specification only', 'Privacy-first, consent-based analytics measuring the ten KPIs', 'External integration']
+];
+function pgBlueprint(tab) {
+  tab = ['sitemap', 'trace', 'gaps', 'architecture', 'design', 'plan', 'kpis'].includes(tab) ? tab : 'sitemap';
+  const counts = {pdf:0, der:0, brief:0, rec:0}; TRACE.forEach(t => counts[t[3]]++);
+  const tl = {pdf:'Explicit in PDF', der:'Derived from PDF', brief:'From your brief', rec:'Recommended'};
+  const planDone = [];
+  const swatches = [['--ink', 'Ink'], ['--teal', 'Teal'], ['--brass', 'Brass'], ['--plum', 'Plum'], ['--paper', 'Paper'], ['--paper-2', 'Paper 2'], ['--line', 'Line'], ['--hero-a', 'Hero deep']];
+  const html = `${pageHeader('Blueprint: review pages for leadership', 'Everything needed to review and approve the proposal: sitemap and journeys, mapping to the PDF, content gaps, architecture, design system, plan and KPIs.', `<div class="row" style="margin-bottom:.8rem">${Object.keys(tl).map(k => `<span class="stag" style="display:inline-block" data-t="${k}">${tl[k]}</span>`).join('')}<button class="btn sm ghost" data-act="tags">Show tags on every page</button></div>`)}
+  <section class="sec"><div class="wrap">${tabsHtml('bp', [['sitemap', 'Sitemap & journeys'], ['trace', 'Requirement mapping'], ['gaps', 'Content gaps'], ['architecture', 'Architecture'], ['design', 'Design system'], ['plan', '90-day plan'], ['kpis', 'KPIs']], tab)}
+  ${panel('bp', 'sitemap', tab, `<div class="split" style="align-items:start"><div><h2>Sitemap</h2>${tree(SITEMAP)}</div><div><h2>User journeys</h2>${JOURNEYS.map(j => `<h4 style="margin:.8rem 0 0">${j.who}</h4><div class="journey">${j.steps.map((s, i) => `${i ? '<i>›</i>' : ''}<a href="#${s[1]}">${s[0]}</a>`).join('')}</div>`).join('')}<div class="ph nolabel"><b>Navigation model.</b> Six sections in the primary menu (PDF §3.0); About, Glossary, Resources, Search and the assistant are always reachable from the header and footer.</div></div></div>`)}
+  ${panel('bp', 'trace', tab, `<div data-filterable id="trc"><p>${Object.keys(counts).map(k => `<span class="stag" style="display:inline-block;margin:0 .4rem .4rem 0" data-t="${k}">${tl[k]}: ${counts[k]}</span>`).join('')}</p>
+    <div class="row" style="margin-bottom:1rem"><input class="sinput" style="max-width:300px" data-fq placeholder="Search requirements" aria-label="Search requirements">${[['all', 'All'], ['pdf', 'Explicit'], ['der', 'Derived'], ['brief', 'Brief'], ['rec', 'Recommended']].map((t, i) => `<button class="chip" data-act="fchip" data-attr="type" data-value="${t[0]}" aria-pressed="${i === 0}">${t[1]}</button>`).join('')}</div>
+    <div class="tbl-wrap"><table class="tbl"><thead><tr><th>ID</th><th>Source</th><th>Requirement</th><th>Type</th><th>Where implemented</th><th></th></tr></thead><tbody>${TRACE.map(t => `<tr data-item data-type="${t[3]}" data-text="${esc(t.join(' '))}"><td>${t[0]}</td><td>${t[1]}</td><td>${t[2]}</td><td><span class="stag" style="display:inline-block;margin:0" data-t="${t[3]}">${tl[t[3]]}</span></td><td>${t[4]}</td><td><a href="#${t[5]}">Open</a></td></tr>`).join('')}</tbody></table></div><p data-empty hidden class="muted">No requirements match.</p></div>`)}
+  ${panel('bp', 'gaps', tab, `<p>Missing information, assumptions, placeholders and decisions for leadership. Nothing here has been invented to fill the gap.</p><div data-filterable id="gps"><input class="sinput" style="max-width:300px;margin-bottom:1rem" data-fq placeholder="Search gaps" aria-label="Search gaps"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>ID</th><th>Area</th><th>Gap or assumption</th><th>Decision or action</th><th>Owner</th></tr></thead><tbody>${GAPS.map(g => `<tr data-item data-text="${esc(g.join(' '))}"><td>${g[0]}</td><td>${g[1]}</td><td>${g[2]}</td><td>${g[3]}</td><td>${g[4]}</td></tr>`).join('')}</tbody></table></div><p data-empty hidden class="muted">No gaps match.</p></div>
+    <p style="margin-top:1rem"><button class="btn sm ghost" data-act="dlgaps">${ic('download')} Download gap list (.csv)</button></p>`)}
+  ${panel('bp', 'architecture', tab, `<h2>Production architecture${tag('brief', '§10')}</h2><p>Shaded boxes have a stand-in in this prototype; unshaded boxes need backend work. Product names are examples, not mandates.</p>
+    <div class="arch"><div class="lane"><h4>Visitor experience</h4><div class="node sim">Web app (Next.js / React, SSR + static)</div><div class="node sim">Assistant widget</div><div class="node sim">Search UI</div><div class="node sim">Video player</div></div>
+    <div class="lane"><h4>Edge and API</h4><div class="node">CDN + web application firewall</div><div class="node">API gateway: rate limits, auth, key management</div><div class="node">Backend-for-frontend (Node/TypeScript)</div></div>
+    <div class="lane"><h4>Content</h4><div class="node">Headless CMS: draft → reviewed → approved</div><div class="node">Source and citation registry</div><div class="node">Media storage; captions and transcripts</div><div class="node sim">Glossary and taxonomy</div></div>
+    <div class="lane"><h4>AI and retrieval</h4><div class="node">Ingestion: chunk → embed → index (on publish)</div><div class="node sim">Retriever (hybrid search + reranker)</div><div class="node">LLM with citation-only answering and refusal</div><div class="node">Evaluation set and unanswered-question log</div></div>
+    <div class="lane"><h4>Integrations</h4><div class="node">YouTube Data API (server side)</div><div class="node">Email service provider</div><div class="node">CRM / inbox routing</div><div class="node">Consent-based analytics</div><div class="node">Translation workflow</div></div></div>
+    <h3 style="margin-top:2rem">What is simulated and what is real</h3><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Feature</th><th>In this prototype</th><th>In production</th><th>Needs</th></tr></thead><tbody>${ARCH_ROWS.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+    <div class="grid g2" style="margin-top:2rem"><div class="card pad"><h3>AI guardrails</h3><ul><li>Answer only from approved, indexed content</li><li>Show a citation for every claim; flag draft sources</li><li>Say “not found” below a relevance threshold</li><li>Route sensitive topics to quoted primary sources</li><li>No personal data sent to the model; log and review unanswered questions</li><li>Defend against prompt injection in retrieved text</li></ul></div>
+    <div class="card pad"><h3>Security and privacy</h3><ul><li>No API keys in the browser; secrets in a server-side vault</li><li>Consent for analytics and newsletter; data-retention policy</li><li>GDPR/CCPA review; data-processing agreements for vendors</li><li>Content security policy; dependency scanning</li><li>Accessibility target: WCAG 2.2 AA</li></ul></div></div>
+    <h3 style="margin-top:2rem">Planned API surface</h3><div class="tbl-wrap"><table class="tbl"><tbody>${[['POST /api/ask', 'question, pageId, lang → answer, citations[], related[], confidence'], ['GET /api/search', 'q, type, lang → results[], suggestions[], summary'], ['GET /api/videos', 'topic, q → videos[]'], ['GET /api/videos/:id/transcript', 'transcript, segments[]'], ['POST /api/forms/:channel', 'validated enquiry → receipt id'], ['POST /api/newsletter', 'email, consent → pending confirmation'], ['GET /api/events', 'region, from, to → events[]'], ['GET /api/glossary', 'lang → terms[]']].map(r => `<tr><td><code>${r[0]}</code></td><td>${r[1]}</td></tr>`).join('')}</tbody></table></div>`)}
+  ${panel('bp', 'design', tab, `<h2>Design system</h2><p>A calm, institutional language: deep ink and teal for trust, a restrained brass accent for emphasis, generous white space and a serif/sans pairing. No imagery is borrowed; placeholders are original abstract art.</p>
+    <div class="grid g4" style="margin:1rem 0 2rem">${swatches.map(s => `<div><div class="swatch" style="background:var(${s[0]});color:${['--paper', '--paper-2', '--line'].includes(s[0]) ? '#10213a' : '#fff'}">${s[1]}</div><small class="muted">${s[0]}</small></div>`).join('')}</div>
+    <div class="split" style="align-items:start"><div><h1 style="font-size:2.4rem">Display serif</h1><h2>Heading level two</h2><h3>Heading level three</h3><p>Body copy uses the system sans-serif at 16.5px with a 1.65 line height and lines under 70 characters for comfortable reading. Hindi text uses Noto Sans Devanagari where installed.</p></div>
+    <div><div class="row"><button class="btn">Primary</button><button class="btn ghost">Secondary</button><button class="btn brass">Emphasis</button><button class="btn sm">Small</button></div><div class="row" style="margin:1rem 0"><span class="chip">Chip</span><span class="badge">Draft</span><span class="badge ok">Verified</span><span class="badge warn">Action needed</span></div>${ph('Placeholder pattern for missing content.')}<div class="card pad" style="margin-top:1rem"><h3>Content card</h3><p>Radius 10px, one soft shadow, brass border on hover.</p></div></div></div>
+    <h3 style="margin-top:2rem">Principles</h3><ul><li>One memorable element (the four circles) and quiet surroundings</li><li>Placeholders look intentional and are never mistaken for facts</li><li>Sentence-case labels; actions named for what they do</li><li>Keyboard focus always visible; light and dark themes; reduced-motion respected</li></ul>`)}
+  ${panel('bp', 'plan', tab, `<h2>Implementation plan, three months${tag('pdf', '§7.0')}</h2><div class="bar-prog" aria-hidden="true"><i id="plan-bar" style="width:0"></i></div><p class="muted small" id="plan-txt">0 of ${PLAN.reduce((n, p) => n + p.items.length, 0)} tasks marked (tick items to explore the plan; not saved).</p>
+    <div class="grid g3 plan">${PLAN.map((p, pi) => `<div class="card pad"><h3>${p.phase}</h3>${p.items.map((x, i) => `<label><input type="checkbox" data-act="plan"> <span>${x}</span></label>`).join('')}</div>`).join('')}</div>`)}
+  ${panel('bp', 'kpis', tab, `<h2>Measuring success by understanding and engagement${tag('pdf', '§8.0')}</h2><div class="tbl-wrap"><table class="tbl"><thead><tr><th>KPI</th><th>What it tells you</th><th>Suggested event</th></tr></thead><tbody>${KPIS.map(k => `<tr><td>${k[0]}</td><td>${k[1]}</td><td><code>${k[2]}</code></td></tr>`).join('')}</tbody></table></div>
+    <div class="detail"><b>Meaningful global engagement:</b> the number of visitors who consume an educational resource and then take a meaningful next step, such as exploring another topic, subscribing, attending an event or asking a question.</div>
+    <p class="muted small" style="margin-top:1rem">${tag('rec', 'C03')} Recommendation: measure with consent-based, privacy-first analytics. Layer 3 reads and video completion need event tracking in the production build.</p>`)}
+  </div></section>`;
+  return {title:'Blueprint', crumbs:[['Blueprint']], html, init(){
+    $$('[data-act=plan]').forEach(c => c.addEventListener('change', () => { const all = $$('[data-act=plan]'), n = all.filter(x => x.checked).length; $('#plan-bar').style.width = (100 * n / all.length) + '%'; $('#plan-txt').textContent = `${n} of ${all.length} tasks marked (not saved).`; }));
+  }};
+}
+
+</script>
+<script>
+/* assistant.js – simulated, grounded Q&A assistant.
+   Retrieval: search.js (TF-IDF). "Generation": answers are assembled from stored, approved summaries,
+   so nothing is invented. In production the same contract is served by POST /api/ask (RAG + LLM). */
+'use strict';
+let CTX = {title:'Home', docId:'page:home', path:'/'};
+const firstSentences = (s, n) => (s.split(/(?<=[a-z0-9)”.])\.\s+(?=[A-Z])/).slice(0, n).join('. ') + '.').replace(/\.\.$/, '.');
+const cite = n => `<sup class="cite">[${n}]</sup>`;
+function srcList(src) {
+  return src.length ? `<div class="src"><b>Sources</b><ol>${src.map(d => `<li><a href="${docHref(d)}" data-act="navclose">${esc(d.title)}</a> <span class="badge ${d.draft ? '' : 'ok'}">${d.draft ? 'Draft' : 'Approved'}</span></li>`).join('')}</ol></div>` : '';
+}
+const pageTerms = () => [...new Map($$('#main [data-term]').map(e => [e.dataset.term, gl(e.dataset.term)]).filter(x => x[1])).values()];
+const pageHeads = () => $$('#main h2, #main details.acc summary').map(h => h.textContent.trim()).filter(Boolean).slice(0, 8);
+
+function composeAnswer(q) {
+  const nq = norm(q);
+  const trace = [];
+  const vidIntent = /(video|videos|watch|listen|podcast|film|clip|audio)/.test(nq);
+  const hits = searchDocs(q, {limit:10});
+  hits.slice(0, 4).forEach(h => trace.push({id:h.doc.id, score:h.score}));
+  if (!hits.length || hits[0].score < MIN_SCORE) {
+    return {kind:'none', trace, html:`I could not find approved content on that, and I would rather say so than guess. You can browse the six sections, search with different words, or send the question to the team.`, sourcesHtml:'', sources:[], related:[], videos:[], ask:true};
+  }
+  const src = [], use = d => { let i = src.findIndex(s => s.id === d.id); if (i < 0) { src.push(d); i = src.length - 1; } return i + 1; };
+  const top = hits[0], used = new Set();
+  let html = '';
+  const vids = hits.filter(h => h.doc.group === 'video').slice(0, 3).map(h => h.doc);
+  if (vidIntent && vids.length) {
+    html = `<p>Here are videos and audio that match. Each opens in a player on this site${navigator.onLine ? '' : ' (placeholder while offline)'}:</p><ul>${vids.map(v => `<li>${esc(v.title)} ${cite(use(v))}</li>`).join('')}</ul>`;
+    vids.forEach(v => used.add(v.id));
+  } else {
+    const g = hits.find(h => h.doc.group === 'glossary' && h.score >= top.score * .85);
+    const lead = g ? g.doc : top.doc;
+    used.add(lead.id);
+    html = lead.group === 'glossary' ? `<p><strong>${esc(lead.title)}</strong>: ${esc(lead.summary)} ${cite(use(lead))}</p>` : `<p>${esc(firstSentences(lead.summary, 3))} ${cite(use(lead))}</p>`;
+    hits.filter(h => !used.has(h.doc.id) && h.doc.group !== 'video' && h.doc.group !== 'glossary' && h.score >= top.score * .6).slice(0, g ? 1 : 2).forEach(h => {
+      used.add(h.doc.id);
+      html += `<p>${g && h.doc.group !== 'glossary' ? 'On this site: ' : 'Also relevant: '}${esc(firstSentences(h.doc.summary, 1))} ${cite(use(h.doc))}</p>`;
+    });
+  }
+  if (src.some(d => d.draft)) html += `<p class="small muted">Some of this comes from draft content that is awaiting verification against primary sources.</p>`;
+  const related = relatedDocs((src.find(d => d.group !== 'video' && d.group !== 'glossary') || top.doc).id, 3).filter(r => !used.has(r.doc.id)).map(r => r.doc);
+  const videos = (vids.length ? vids : hits.filter(h => h.doc.group === 'video').map(h => h.doc)).filter(v => !used.has(v.id)).slice(0, 2);
+  return {kind:'answer', html, sourcesHtml:srcList(src), sources:src, related, videos, trace};
+}
+
+function ctxAnswer(kind) {
+  const d = docById(CTX.docId), src = [], t = pageTerms(), heads = pageHeads();
+  if (d) src.push(d);
+  let html = '', related = [], videos = [];
+  if (kind === 'explain') {
+    html = d ? `<p>You are on <b>${esc(CTX.title)}</b>. ${esc(firstSentences(d.summary, 2))} ${cite(1)}</p>` : `<p>You are on <b>${esc(CTX.title)}</b>. This page does not have an indexed summary yet.</p>`;
+    if (t.length) html += `<p><b>Terms on this page:</b></p><ul>${t.slice(0, 5).map(x => `<li><b>${x.term}</b>: ${esc(x.def)}</li>`).join('')}</ul>`;
+  } else if (kind === 'summarise') {
+    html = (d ? `<p>${esc(firstSentences(d.summary, 2))} ${cite(1)}</p>` : '') + (heads.length ? `<p><b>On this page:</b></p><ul>${heads.map(h => `<li>${esc(h.length > 90 ? h.slice(0, 87) + '…' : h)}</li>`).join('')}</ul>` : '<p>This page has little text to summarise.</p>');
+  } else if (kind === 'terms') {
+    html = t.length ? `<p>Terms used on this page:</p><ul>${t.map(x => `<li><b>${x.term}</b>: ${esc(x.def)}</li>`).join('')}</ul>` : `<p>No glossary terms are marked on this page. The <a href="#/glossary" data-act="navclose">glossary</a> lists all terms.</p>`;
+    t.forEach(x => { const gd = docById('gl:' + x.id); if (gd) src.push(gd); });
+  } else if (kind === 'related') {
+    related = relatedDocs(CTX.docId || 'page:home', 5).map(r => r.doc);
+    html = related.length ? `<p>Related to <b>${esc(CTX.title)}</b>:</p><ul>${related.map(r => `<li><a href="${docHref(r)}" data-act="navclose">${esc(r.title)}</a></li>`).join('')}</ul>` : '<p>No related content found.</p>';
+    related = [];
+  } else if (kind === 'videos') {
+    videos = VIDEOS.filter(v => (v.rel || []).includes(CTX.docId)).concat(searchDocs(CTX.title, {group:'video', limit:3}).map(r => VIDEOS.find(v => v.id === r.doc.vid))).filter((v, i, a) => v && a.indexOf(v) === i).slice(0, 3);
+    html = videos.length ? `<p>Videos and audio related to this page:</p><ul>${videos.map(v => `<li>${esc(v.title)} (${v.len})</li>`).join('')}</ul>` : '<p>No videos are linked to this page yet.</p>';
+  }
+  return {kind:'answer', html, sourcesHtml:srcList(src.filter((s, i, a) => a.indexOf(s) === i)), sources:src, related, videos, trace:[]};
+}
+
+function answerMsgHtml(r) {
+  const rel = r.related && r.related.length ? `<div class="rel">${r.related.map(d => `<a class="chip" href="${docHref(d)}" data-act="navclose">${esc(d.title.length > 46 ? d.title.slice(0, 43) + '…' : d.title)}</a>`).join('')}</div>` : '';
+  const vid = r.videos && r.videos.length ? `<div class="rel">${r.videos.map(v => `<button class="chip" data-act="video" data-id="${v.vid || v.id}">${ic('play', 14)} ${esc((v.title).length > 38 ? v.title.slice(0, 35) + '…' : v.title)}</button>`).join('')}</div>` : '';
+  const none = r.ask ? `<div class="rel"><a class="chip" href="#/get-involved/ask" data-act="navclose">Ask the team</a><a class="chip" href="#/search" data-act="navclose">Search the site</a></div>` : '';
+  const tr = r.trace && r.trace.length ? `<details><summary>How this answer was built</summary><p class="small" style="margin:.4rem 0">1. Your question is matched against approved content chunks. 2. The best chunks are retrieved. 3. The answer is assembled only from them, with citations. In production, step 3 is done by an LLM that is restricted to the retrieved text.</p><ul style="margin:0;padding-left:1rem">${r.trace.map(t => `<li>${t.id} · relevance ${t.score.toFixed(1)}</li>`).join('')}</ul></details>` : '';
+  return r.html + r.sourcesHtml + rel + vid + none + tr;
+}
+
+function initAssistant() {
+  const root = $('#assistant');
+  root.innerHTML = `<div class="as-head"><div><b>Ask RSS Friends</b><small>Simulated assistant · offline demo</small></div><button class="icon-btn" data-act="assistant-close" aria-label="Close assistant">${ic('close')}</button></div>
+  <div class="as-ctx"><span>Viewing: <b id="as-page">Home</b></span><div class="as-chips"><button class="chip" data-act="ctx" data-k="explain">Explain this page</button><button class="chip" data-act="ctx" data-k="summarise">Summarise</button><button class="chip" data-act="ctx" data-k="terms">Explain terms</button><button class="chip" data-act="ctx" data-k="related">Related content</button><button class="chip" data-act="ctx" data-k="videos">Find videos</button></div></div>
+  <div class="as-msgs" id="as-msgs" role="log" aria-live="polite"></div>
+  <form class="as-form" id="as-form"><label class="vh" for="as-in">Ask a question</label><input id="as-in" placeholder="Ask about RSS, e.g. What is a Shakha?" autocomplete="off"><button class="btn" type="submit" aria-label="Send">${ic('send')}</button></form>
+  <div class="as-note">Answers come only from approved site content, with sources. If something is not covered, the assistant says so. Draft content is flagged.</div>`;
+  $('#as-form').addEventListener('submit', e => { e.preventDefault(); const i = $('#as-in'); if (i.value.trim()) { askAssistant(i.value.trim()); i.value = ''; } });
+  addMsg('a', `<p>Hello. I can explain RSS terms, find pages and videos, and answer questions using only the content on this site. This is a <b>simulated demo</b>: the live version would use a language model restricted to the same approved sources.</p><div class="rel">${['What is RSS?', 'What is a Shakha?', 'How does the Sangh function?', 'What is the difference between RSS and a political party?'].map(s => `<button class="chip" data-act="ask" data-q="${esc(s)}">${esc(s)}</button>`).join('')}</div>`);
+}
+function addMsg(role, html) {
+  const m = document.createElement('div'); m.className = 'msg ' + role; m.innerHTML = html;
+  const box = $('#as-msgs'); box.appendChild(m); box.scrollTop = box.scrollHeight; return m;
+}
+function openAssistant(q) {
+  $('#assistant').classList.add('on'); $('#fab').setAttribute('aria-expanded', 'true');
+  if (q) askAssistant(q); else $('#as-in').focus();
+}
+function closeAssistant() { $('#assistant').classList.remove('on'); $('#fab').setAttribute('aria-expanded', 'false'); }
+function setAssistantContext(c) { CTX = c; const e = $('#as-page'); if (e) e.textContent = c.title; }
+function askAssistant(q, kind) {
+  openAssistantQuiet();
+  addMsg('u', esc(q));
+  const t = addMsg('a', '<span class="typing" aria-label="Thinking"><span></span><span></span><span></span></span>');
+  setTimeout(() => {
+    let r;
+    const nq = norm(q);
+    if (kind) r = ctxAnswer(kind);
+    else if (/(this page|current page|this topic|this section|on this page)/.test(nq)) r = ctxAnswer(/summar/.test(nq) ? 'summarise' : 'explain');
+    else r = composeAnswer(q);
+    t.innerHTML = answerMsgHtml(r);
+    $('#as-msgs').scrollTop = $('#as-msgs').scrollHeight;
+  }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 520);
+}
+function openAssistantQuiet() { $('#assistant').classList.add('on'); $('#fab').setAttribute('aria-expanded', 'true'); }
+
+</script>
+<script>
+/* app.js – shell (header, footer), hash router, global event handling. */
+'use strict';
+const LOGO = `<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#10213a"/><circle cx="20" cy="20" r="13" fill="none" stroke="#e3c27a" stroke-width="1.6"/><circle cx="20" cy="20" r="7.5" fill="none" stroke="#9fd3cc" stroke-width="1.6"/><circle cx="20" cy="20" r="2.4" fill="#fff"/></svg>`;
+function menuFor(id) {
+  switch (id) {
+    case 'philosophy': return [...PHIL.map(p => ['/philosophy/' + p.id, p.short]), ['/rss-explained', 'RSS explained'], ['/glossary', 'Glossary']];
+    case 'contributions': return [...THEMES.map(t => ['/contributions/' + t.id, t.title]), ['/contributions/stories', 'Impact stories'], ['/contributions/directory', 'Initiative directory']];
+    case 'in-action': return [['/in-action/people', 'People'], ['/in-action/programmes', 'Programmes'], ['/in-action/stories', 'Stories'], ['/in-action/world', 'RSS around the world']];
+    case 'events': return [['/events/universal-oneness', 'Universal Oneness Celebration'], ['/events/watch', 'Watch'], ['/events/listen', 'Listen'], ['/events/explore', 'Explore'], ['/events/discuss', 'Discuss'], ['/events/media', 'Media library']];
+    case 'questions': return [['/questions', 'All questions'], ...QA.slice(0, 5).map(q => ['/questions/' + q.id, q.q]), ['/get-involved/ask', 'Ask your own']];
+    case 'get-involved': return [['/get-involved/events', 'Find an event'], ['/get-involved/ask', 'Ask a question'], ['/get-involved/invite', 'Invite a speaker'], ['/get-involved/newsletter', 'Newsletter'], ['/get-involved/contact', 'Contact'], ['/resources', 'Resources']];
+  }
+  return [];
+}
+function buildShell() {
+  $('#banner').innerHTML = `<div class="wrap"><span>Interactive blueprint for leadership review. Content marked <b>Draft</b> awaits verification. Nothing you enter is sent or stored.</span><span class="row"><a href="#/blueprint/sitemap">Blueprint</a><label><input type="checkbox" id="tagtoggle" ${document.body.classList.contains('tags') ? 'checked' : ''}> Show requirement tags</label></span></div>`;
+  $('#tagtoggle').addEventListener('change', e => document.body.classList.toggle('tags', e.target.checked));
+  $('#hdr').innerHTML = `<div class="wrap bar"><a class="brand" href="#/" aria-label="RSS Friends home">${LOGO}<span><b>RSS Friends</b><small>${tr('Understand')} · ${tr('Discover')} · ${tr('Connect')}</small></span></a>
+  <nav class="primary" id="nav" aria-label="Primary"><button class="icon-btn navclose" data-act="nav" aria-label="Close menu">${ic('close')}</button><ul>
+  ${SECTIONS.map(s => `<li data-id="${s.id}"><div class="nav-row"><a class="nav-link" href="#${s.path}">${tr(s.label)}</a><button class="nav-link caret" data-act="dd" aria-expanded="false" aria-label="${s.label} submenu"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button></div><div class="dd"><p>${s.desc}</p>${menuFor(s.id).map(m => `<a href="#${m[0]}">${m[1]}</a>`).join('')}</div></li>`).join('')}
+  </ul></nav>
+  <div class="tools"><a class="icon-btn" href="#/search" aria-label="${tr('Search')}">${ic('search')}</a><select class="lang" id="lang" aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option></select><button class="icon-btn" data-act="theme" aria-label="Toggle dark mode">${ic('moon')}</button><button class="icon-btn burger" data-act="nav" aria-label="Open menu" aria-expanded="false">${ic('menu')}</button></div></div>`;
+  $('#lang').value = CUR_LANG;
+  $('#ftr').innerHTML = `<div class="wrap"><div class="grid g4"><div><div class="brand" style="color:#fff">${LOGO}<span><b style="color:#fff">RSS Friends</b></span></div><p style="margin-top:1rem">A global platform for understanding RSS: its philosophy, its people, its social contributions and its role in contemporary society.</p></div>
+  <div><h4>Sections</h4>${SECTIONS.map(s => `<a href="#${s.path}">${tr(s.label)}</a>`).join('')}</div>
+  <div><h4>More</h4><a href="#/about">${tr('About')} & Disclosures</a><a href="#/rss-explained">RSS explained</a><a href="#/glossary">${tr('Glossary')}</a><a href="#/resources">${tr('Resources')}</a><a href="#/search">${tr('Search')}</a></div>
+  <div><h4>Blueprint</h4><a href="#/blueprint/sitemap">Sitemap & journeys</a><a href="#/blueprint/trace">Requirement mapping</a><a href="#/blueprint/gaps">Content gaps</a><a href="#/blueprint/architecture">Architecture</a><a href="#/blueprint/design">Design system</a></div></div>
+  <div class="fine"><span>Prototype for review. Not an official RSS or RSS Friends publication. Placeholders are marked.</span><span>Works offline · No cookies · No tracking</span></div></div>`;
+}
+
+/* ---------- Router ---------- */
+let ANCHOR = '';
+function resolve(path, params) {
+  const p = path.split('/').filter(Boolean);
+  switch (p[0]) {
+    case undefined: return pgHome();
+    case 'philosophy': return p[1] ? pgPhilTopic(p[1]) : pgPhilosophy();
+    case 'contributions': return p[1] === 'story' ? pgStory(p[2]) : pgContributions(p[1]);
+    case 'in-action': return pgAction(p[1]);
+    case 'events': return p[1] === 'universal-oneness' ? pgUoc(p[2]) : pgEvents(p[1], params);
+    case 'questions': return pgQuestions(p[1]);
+    case 'get-involved': return pgInvolved(p[1], params);
+    case 'about': return pgAbout();
+    case 'glossary': return pgGlossary(ANCHOR);
+    case 'resources': return pgResources();
+    case 'rss-explained': return pgRss(p[1]);
+    case 'search': return pgSearch(params);
+    case 'blueprint': return pgBlueprint(p[1]);
+    default: return pgNotFound();
+  }
+}
+function crumbsHtml(c) {
+  if (!c || !c.length) return '';
+  return `<nav class="crumbs wrap" aria-label="Breadcrumb"><ol><li><a href="#/">${tr('Home')}</a></li>${c.map((x, i) => `<li>${x[1] && i < c.length - 1 ? `<a href="#${x[1]}">${esc(x[0])}</a>` : `<span aria-current="page">${esc(x[0])}</span>`}</li>`).join('')}</ol></nav>`;
+}
+/* Hosting-safe routing: works as a file, on a web host, or inside a sandboxed frame where history/hash may be blocked. */
+let ROUTE = null;
+function safeHistory(url, push) { try { history[push ? 'pushState' : 'replaceState'](null, '', url); return true; } catch (x) { return false; } }
+function go(path) { ROUTE = path.replace(/^#/, ''); safeHistory('#' + ROUTE, true); render(); }
+function render() {
+  closeModal(); hidePop(); $('#nav').classList.remove('on'); $$('li.open').forEach(l => l.classList.remove('open'));
+  let hh = ''; try { hh = location.hash.slice(1); } catch (x) { }
+  const raw = (ROUTE !== null ? ROUTE : hh) || '/';
+  let [pth, qs] = raw.split('?'); ANCHOR = '';
+  if (pth.includes('#')) { const x = pth.split('#'); pth = x[0] || '/'; ANCHOR = x[1]; }
+  if (qs && qs.includes('#')) { const x = qs.split('#'); qs = x[0]; ANCHOR = x[1]; }
+  const page = resolve(pth, new URLSearchParams(qs || ''));
+  $('#main').innerHTML = crumbsHtml(page.crumbs) + page.html;
+  document.title = (page.title === 'Home' ? 'RSS Friends: understand, discover, connect' : page.title + ' · RSS Friends');
+  const seg = pth.split('/').filter(Boolean)[0];
+  $$('#nav .nav-link[href]').forEach(l => l.removeAttribute('aria-current'));
+  const act = $(`#nav li[data-id="${seg}"] > .nav-row > a`); if (act) act.setAttribute('aria-current', 'page');
+  const doc = page.docId ? docById(page.docId) : DOCS.find(d => d.url === pth);
+  setAssistantContext({title:page.title, docId:doc ? doc.id : null, path:pth});
+  const target = ANCHOR && $('#' + ANCHOR);
+  if (target && pth !== '/glossary') target.scrollIntoView(); else window.scrollTo(0, 0);
+  page.init && page.init();
+  $('#main').focus({preventScroll:true});
+}
+
+/* ---------- Filters ---------- */
+function applyFilter(c) {
+  const q = ($('[data-fq]', c) ? $('[data-fq]', c).value : '').toLowerCase().trim(), sel = {};
+  $$('[data-act=fchip][aria-pressed=true]', c).forEach(b => sel[b.dataset.attr] = b.dataset.value);
+  let n = 0;
+  $$('[data-item]', c).forEach(it => {
+    let ok = !q || (it.dataset.text || '').toLowerCase().includes(q);
+    for (const k in sel) if (sel[k] !== 'all' && it.dataset[k] !== sel[k]) ok = false;
+    it.hidden = !ok; if (ok) n++;
+  });
+  const e = $('[data-empty]', c); if (e) e.hidden = n > 0;
+}
+
+/* ---------- Tabs ---------- */
+const TABPATH = {contrib:t => '/contributions' + (t === 'need' ? '' : '/' + t), theme:t => '/contributions/' + t, act:t => '/in-action/' + t, ev:t => '/events/' + t, gi:t => '/get-involved/' + t, rx:t => '/rss-explained' + (t === 'overview' ? '' : '/' + t), uoc:t => '/events/universal-oneness' + (t === 'overview' ? '' : '/' + t), bp:t => '/blueprint/' + t};
+function selectTab(btn) {
+  const g = btn.dataset.group, t = btn.dataset.tab;
+  $$(`[data-act=tab][data-group="${g}"]`).forEach(b => b.setAttribute('aria-selected', b === btn));
+  $$(`.panel[data-group="${g}"]`).forEach(p => p.hidden = p.dataset.panel !== t);
+  if (g === 'theme') { const c = $('[data-act=tab][data-group=contrib][data-tab=need]'); if (c) selectTab(c); }
+  if (TABPATH[g]) safeHistory('#' + TABPATH[g](t));
+}
+
+/* ---------- Glossary pop-over ---------- */
+function showTerm(btn) {
+  const g = gl(btn.dataset.term), p = $('#pop'); if (!g) return;
+  p.innerHTML = `<b>${g.term}</b>${esc(g.def)}<div class="small muted" style="margin-top:.4rem">${g.src === 'pdf' ? 'Definition from the PDF' : DRAFT} · <a href="#/glossary#${g.id}">Open glossary</a></div>`;
+  p.style.display = 'block';
+  const r = btn.getBoundingClientRect(), w = p.offsetWidth;
+  p.style.left = Math.max(8, Math.min(scrollX + r.left, scrollX + innerWidth - w - 8)) + 'px';
+  p.style.top = (scrollY + r.bottom + 8) + 'px';
+}
+const hidePop = () => { $('#pop').style.display = 'none'; };
+
+/* ---------- Global click handling ---------- */
+document.addEventListener('click', e => {
+  if (!e.target.closest('[data-act=term],#pop')) hidePop();
+  if (!e.target.closest('#nav li')) $$('#nav li.open').forEach(l => l.classList.remove('open'));
+  const el = e.target.closest('[data-act]'); if (!el) return;
+  const a = el.dataset.act;
+  switch (a) {
+    case 'tab': selectTab(el); break;
+    case 'fchip': { const c = el.closest('[data-filterable]'); $$(`[data-act=fchip][data-attr="${el.dataset.attr}"]`, c).forEach(b => b.setAttribute('aria-pressed', b === el)); applyFilter(c); break; }
+    case 'video': openVideo(el.dataset.id); break;
+    case 'closemodal': closeModal(); break;
+    case 'assistant': openAssistant(el.dataset.q); break;
+    case 'assistant-close': closeAssistant(); break;
+    case 'ask': askAssistant(el.dataset.q); break;
+    case 'ctx': askAssistant({explain:'Explain this page', summarise:'Summarise this page', terms:'Explain the terms on this page', related:'Show related content', videos:'Find videos for this page'}[el.dataset.k], el.dataset.k); break;
+    case 'term': showTerm(el); break;
+    case 'ring': ringSelect(+el.dataset.i); break;
+    case 'tl': { const t = TIMELINE[+el.dataset.i]; $$('[data-act=tl]').forEach(b => b.setAttribute('aria-pressed', b === el)); $('#tl-d').innerHTML = `<h3>${t.y}: ${t.t}</h3><p>${t.d}</p>${badgeDraft()}`; break; }
+    case 'struct': { const s = STRUCT[+el.dataset.i]; $$('[data-act=struct]').forEach(b => b.setAttribute('aria-pressed', b === el)); $('#st-d').innerHTML = `<h3>${s.name} <span class="badge">${s.lvl}</span></h3><p>${T(s.d)}</p>${badgeDraft()}`; break; }
+    case 'dl': { const r = RESOURCES[+el.dataset.r], it = r.items[+el.dataset.i]; downloadText(it.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-outline.txt', resourceOutline(r.aud, it)); break; }
+    case 'dlgaps': { const csv = [['ID', 'Area', 'Gap', 'Action', 'Owner'], ...GAPS].map(r => r.map(c => '"' + String(c).replace(/"/g, '""') + '"').join(',')).join('\n'); downloadText('content-gaps.csv', csv); break; }
+    case 'dltr': downloadText('transcript-template.txt', `TRANSCRIPT TEMPLATE\nTitle: ${(VIDEOS.find(v => v.id === el.dataset.id) || {title:'Video'}).title}
+Status: placeholder. Replace with the approved transcript.\n\n[00:00] Speaker: …\n`); break;
+    case 'testembed': { const id = ytId($('#te-url').value); if (!id) { toast('Enter a valid YouTube link, for example https://www.youtube.com/watch?v=…'); $('#te-url').focus(); } else openVideo('custom', id); break; }
+    case 'seek': { const f = $('#yt-frame'); if (f) f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(el.dataset.yt)}?rel=0&autoplay=1&start=${el.dataset.s}`; break; }
+    case 'tags': { const on = document.body.classList.toggle('tags'); $('#tagtoggle').checked = on; toast(on ? 'Requirement tags shown on every page.' : 'Requirement tags hidden.'); break; }
+    case 'navclose': if (innerWidth < 680) closeAssistant(); break;
+    case 'nav': { const n = $('#nav'), on = n.classList.toggle('on'); const b = $('.burger'); b && b.setAttribute('aria-expanded', on); break; }
+    case 'dd': { const li = el.closest('li'), was = li.classList.contains('open'); $$('#nav li.open').forEach(l => l.classList.remove('open')); li.classList.toggle('open', !was); el.setAttribute('aria-expanded', !was); break; }
+    case 'theme': { const d = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = d; try { localStorage.setItem('rf-theme', d); } catch (x) { } break; }
+    case 'totop': window.scrollTo({top:0, behavior:'smooth'}); break;
+  }
+});
+document.addEventListener('input', e => { const c = e.target.closest('[data-filterable]'); if (c && e.target.matches('[data-fq]')) applyFilter(c); });
+document.addEventListener('change', e => { if (e.target.id === 'lang') { CUR_LANG = e.target.value; buildShell(); render(); if (CUR_LANG === 'hi') toast('Hindi shows the interface skeleton only. Content translation needs native editorial review.'); } });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeModal(); hidePop(); closeAssistant(); $('#nav').classList.remove('on'); $$('#nav li.open').forEach(l => l.classList.remove('open')); }
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.ring')) { e.preventDefault(); ringSelect(+e.target.dataset.i); }
+  if (e.key === '/' && !e.target.matches('input,textarea,select')) { e.preventDefault(); go('/search'); }
+});
+document.addEventListener('mouseover', e => {
+  if (innerWidth < 1181) return;
+  const li = e.target.closest('#nav > ul > li');
+  $$('#nav li.open').forEach(l => { if (l !== li) l.classList.remove('open'); });
+  if (li) li.classList.add('open');
+  else if (!e.target.closest('#nav')) $$('#nav li.open').forEach(l => l.classList.remove('open'));
+});
+document.addEventListener('focusin', e => { const li = e.target.closest('#nav > ul > li'); if (!li) return; $$('#nav li.open').forEach(l => { if (l !== li) l.classList.remove('open'); }); });
+document.addEventListener('submit', e => {
+  const f = e.target.closest('form[data-form]'); if (!f) return;
+  e.preventDefault();
+  if (!validateForm(f)) return;
+  const id = f.dataset.form, ref = 'PRO-' + Math.random().toString(36).slice(2, 8).toUpperCase();
+  const msg = {ask:'Thank you. Your question has been received.', invite:'Thank you. Your speaker request has been received.', news:'Thank you. You are subscribed (simulated).', contact:'Thank you. Your message has been routed to the selected channel (simulated).'}[id] || 'Thank you.';
+  f.outerHTML = `<div class="success" role="status"><b>${msg}</b><p style="margin:.4rem 0 0">Reference ${ref}. This is a prototype: no data was sent or stored. In production this calls <code>POST /api/forms</code> with a consent record.</p></div>`;
+  console.info('[prototype] form submitted (simulated):', id, ref);
+});
+window.addEventListener('scroll', () => $('#totop').classList.toggle('on', scrollY > 700), {passive:true});
+window.addEventListener('hashchange', () => { ROUTE = null; render(); });
+window.addEventListener('popstate', () => { ROUTE = null; render(); });
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#/"]');
+  if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+  e.preventDefault(); go(a.getAttribute('href'));
+});
+
+/* ---------- Boot ---------- */
+(function boot() {
+  let th = null; try { th = localStorage.getItem('rf-theme'); } catch (x) { }
+  document.documentElement.dataset.theme = th || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  buildIndex(); buildShell(); initAssistant();
+  $('#totop').innerHTML = ic('up'); $('#totop').setAttribute('aria-label', 'Back to top');
+  $('#fab').addEventListener('click', () => $('#assistant').classList.contains('on') ? closeAssistant() : openAssistant());
+  render();
+})();
+
+</script>
+</body>
+</html>
